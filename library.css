@@ -101,3 +101,26 @@ footer{display:none}#actions button{min-height:44px;padding:8px}
  #home .arabicTag{font-size:14px}
  #mode{max-width:24vw}
 }
+#home #worldwideBtn .worldLabel{margin-left:auto;opacity:.86;font-size:.89em;font-weight:500}
+#home #repoLists .choice{min-height:4.03vw;padding-top:.69em;padding-bottom:.69em}
+#home #repoLists #listChoices{max-height:19.5vh}
+#groupMode{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;border-radius:.8vw;color:#eaf2fa;background:#162536;border:1px solid #35465a;font-size:1.52vw;font-weight:600;padding:0 .8vw}
+#groupMode .icon{width:1.02em;height:1.02em}
+#groupMode:hover{box-shadow:inset 0 0 0 2px #a3efd8}
+#groups .item:nth-child(2){margin-bottom:.65vh}
+#groups .item.endPinned{margin-bottom:1.5vh}
+#groups .item.longName span{white-space:normal;font-size:.85em;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#groupPager{font-size:1.08vw;margin-top:1.6vh;white-space:nowrap}
+#groupPage{min-width:7.8vw;text-align:center;font-variant-numeric:tabular-nums}
+#groupPager button{color:#c8dce8}
+#groupPager button:hover{color:#80efc8}
+@media(max-width:900px),(max-aspect-ratio:6/5){#home #repoLists .choice{min-height:48px}}
+@media(max-width:600px) and (orientation:portrait){
+ #groupMode{padding:0 5px;font-size:14px}
+ #groupMode .icon{display:none}
+ #groupPager{font-size:11px}
+ #groupPager button{padding:0 .25em}
+ #home #worldwideBtn .worldLabel{font-size:12px}
+ #home #worldwideBtn{padding-left:12px;padding-right:12px;font-size:15px}
+ #home #worldwideBtn .icon{display:none}
+}

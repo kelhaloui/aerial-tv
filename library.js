@@ -106,7 +106,7 @@
   }
 
   function metadata(line) {
-    var name = '', group = '', match, value, key;
+    var name = '', group = '', countryCode = '', match, value, key;
     var fields = /(?:^|\s)([\w.-]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^\s,'"]+))|,/g;
     while ((match = fields.exec(line))) {
       if (match[0] === ',') {
@@ -117,8 +117,13 @@
       value = (match[2] || match[3] || match[4] || '').replace(/\\(["'\\])/g, '$1');
       if (key === 'tvg-name') name = label(value);
       if (key === 'group-title') group = label(value);
+      if (key === 'tvg-id') {
+        // IPTV-org uses ChannelID.country@Feed. Never infer an origin from the CDN.
+        var matchCode = /\.([a-z]{2})(?:@[^@]*)?$/i.exec(value);
+        if (matchCode) countryCode = matchCode[1].toLowerCase();
+      }
     }
-    return { name: name, group: group };
+    return { name: name, group: group, countryCode: countryCode };
   }
 
   function manifest(text, base) {
@@ -145,7 +150,7 @@
     return { channels: [{ id: idFor(stream.src), name: 'Live stream', group: 'Ungrouped', src: stream.src, type: 'hls' }], skipped: 0, blocked: 0 };
   }
 
-  function parse(text, baseUrl) {
+  function parse(text, baseUrl, countryNames) {
     if (typeof text !== 'string' || text.indexOf('\0') !== -1) throw new Error(BAD_FILE);
     if (text.length > MAX_SIZE) throw new Error(TOO_LARGE);
     var base = typeof baseUrl === 'string' ? baseUrl.trim() : '';
@@ -171,13 +176,17 @@
       else {
         if (channels.length >= MAX_CHANNELS) throw new Error('This list has more than 50,000 channels. Choose a smaller playlist.');
         seen[stream.src] = true;
-        channels.push({
+        var channel = {
           id: idFor(stream.src),
           name: (info && info.name) || 'Channel ' + (channels.length + 1),
           group: (info && info.group) || group || 'Ungrouped',
           src: stream.src,
           type: stream.type
-        });
+        };
+        if (countryNames && info && info.countryCode && countryNames[info.countryCode]) {
+          channel.country = countryNames[info.countryCode];
+        }
+        channels.push(channel);
       }
       info = null;
       group = '';

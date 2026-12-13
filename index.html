@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091720">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self' https: blob:; media-src 'self' https: blob:; img-src 'self' data:; worker-src 'self' blob:; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>Aerial TV</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css">
-<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css?v=3">
+<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css?v=4">
 </head><body>
 <div id="home">
  <div class="shell">
@@ -25,9 +25,10 @@
    </div>
    <div class="slide" id="repoLists">
      <h1>Live TV</h1>
-     <p class="introLine">Watch public channels from IPTV-org.</p>
+     <p class="introLine">Browse public IPTV-org channels by country.</p>
      <button class="choice" id="iptvArabic" data-icon="play">All Arabic channels <span class="arabicTag" lang="ar" dir="rtl">القنوات العربية</span></button>
-     <button class="choice" id="openIPTV" data-icon="tv">Browse IPTV-org</button>
+     <button class="choice" id="worldwideBtn" data-icon="tv">Worldwide channels <span class="worldLabel">All languages</span></button>
+     <button class="choice" id="openIPTV" data-icon="group">Browse IPTV-org</button>
      <p id="repoStatus" class="fine" role="status"></p>
      <div id="listChoices" class="stack"></div>
      <div class="inline repoActions">
@@ -115,8 +116,9 @@
   </header>
   <main>
     <section class="rail">
-      <div class="heading"><h2>Library</h2></div>
+      <div class="heading"><h2 id="railTitle">Library</h2><button id="groupMode" hidden><span id="groupLabel">Countries</span><span data-icon="rotate"></span></button></div>
       <div id="groups"></div>
+      <div class="pager" id="groupPager" hidden><button id="groupPrev" aria-label="Previous groups">⌃</button><span id="groupPage"></span><button id="groupNext" aria-label="Next groups">⌄</button></div>
     </section>
     <section class="middle">
       <div class="heading"><button id="searchBtn" data-icon="search"><span id="searchTitle">Search channels</span></button></div>
@@ -163,8 +165,8 @@
 </div>
 <div id="toast" role="status" hidden></div>
 
-<script src="./common.js"></script><script src="./library.js"></script>
+<script src="./common.js"></script><script src="./library.js?v=4"></script>
 <script src="./hls.min.js"></script>
 <script src="./mpegts.js"></script><script src="./player.js?v=3"></script>
-<script src="./guide.js"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./app.js?v=3"></script>
+<script src="./guide.js?v=4"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./app.js?v=4"></script>
 </body></html>

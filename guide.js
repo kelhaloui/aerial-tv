@@ -2,6 +2,7 @@
   'use strict';
   var $ = byId, video=$('video'), phase='library', sample=false;
   var all=[], groups=[], rows=[], selected=0, cursor=0, gpos=0, zone='list', action=0;
+  var canGroup=false,byCountry=false;
   var favourites={}, query='', typing=false, letters=0;
   var current=null, full=false, state='idle', player=createPlayer(video,stateChanged);
   var toastTimer, hudTimer, numTimer, digits='', pushed=false;
@@ -54,34 +55,75 @@
     pushed=false;
     window.openLibrary();
   }
-  function openGuide(channels,demo){
+  function openGuide(channels,demo,countries){
     reset();
     sample=!!demo;
     all=channels.map(function(c,n){
-      return {id:c.id,name:c.name,group:c.group||'Ungrouped',src:c.src,type:c.type,number:n+1};
+      return {id:c.id,name:c.name,group:c.group||'Ungrouped',country:c.country||'',src:c.src,type:c.type,number:n+1};
     });
     $('mode').textContent=sample?'Playback test':'Live TV';
     $('countLabel').textContent=sample?'Sample video':all.length.toLocaleString()+(all.length===1?' channel':' channels');
     show($('manage'),true);
     try{favourites=JSON.parse(localStorage.getItem('aerial-favourites')||'{}')||{};}catch(e){favourites={};}
     if(typeof favourites!=='object'||Array.isArray(favourites))favourites={};
-    var map=Object.create(null);
-    groups=[{name:'All channels',icon:'tv',items:all},{name:'Favourites',icon:'star',items:[]}];
-    all.forEach(function(c){
-      if(!map[c.group]){
-        map[c.group]={name:c.group,items:[]};
-        groups.push(map[c.group]);
-      }
-      map[c.group].items.push(c);
-      if(favourites[c.id])groups[1].items.push(c);
-    });
+    canGroup=!!countries&&all.some(function(c){return !!c.country;});
+    byCountry=canGroup;
+    show($('railTitle'),!canGroup);
+    show($('groupMode'),canGroup);
+    $('term').placeholder=canGroup?'Channel or country name':'Type a channel name';
+    buildGroups();
     selected=gpos=cursor=action=0;query='';zone='list';
     phase='guide';guardBack();show($('guide'),true);
     filter();render();
   }
+  function buildGroups(){
+    var map=Object.create(null),list=[];
+    groups=[{name:'All channels',icon:'tv',items:all},{name:'Favourites',icon:'star',items:[]}];
+    all.forEach(function(c){
+      var labels=byCountry?[c.country||'Other']:(canGroup?c.group.split(';'):[c.group]);
+      labels.forEach(function(label){
+        var name=label.trim();
+        if(!name||canGroup&&/^(undefined|ungrouped)$/i.test(name))name='Other';
+        if(!map[name]){
+          map[name]={name:name,items:[]};
+          list.push(map[name]);
+        }
+        var a=map[name].items;
+        if(a[a.length-1]!==c)a.push(c);
+      });
+      if(favourites[c.id])groups[1].items.push(c);
+    });
+    function priority(name){
+      if(name==='Other')return 4;
+      if(byCountry&&name==='Morocco')return 0;
+      if(byCountry&&name==='Algeria')return 1;
+      return 2;
+    }
+    if(canGroup)list.sort(function(a,b){return priority(a.name)-priority(b.name)||a.name.localeCompare(b.name);});
+    groups=groups.concat(list);
+    $('groupLabel').textContent=byCountry?'Countries':'Genres';
+    $('groupMode').title=byCountry?'Group by genre':'Group by country';
+    $('groupMode').setAttribute('aria-label',byCountry?'Countries, switch to genres':'Genres, switch to countries');
+  }
+  function switchGroups(){
+    if(!canGroup)return;
+    byCountry=!byCountry;buildGroups();
+    selected=gpos=cursor=action=0;query='';zone='groups';
+    filter();render();
+  }
+  function groupPage(n){
+    if(groups.length<=8)return;
+    gpos=clamp(gpos+n,0,groups.length-1);zone='groups';render();
+  }
+  function description(c){
+    if(!canGroup)return c.group;
+    var categories=c.group.split(';').join(' · ');
+    if(/^(undefined|ungrouped)$/i.test(categories))categories='';
+    return [c.country,categories].filter(function(s){return !!s;}).join(' · ')||'Other';
+  }
   function filter(){
     var needle=query.toLowerCase();
-    rows=needle?groups[selected].items.filter(function(c){return c.name.toLowerCase().indexOf(needle)>=0;}):groups[selected].items;
+    rows=needle?groups[selected].items.filter(function(c){return c.name.toLowerCase().indexOf(needle)>=0||canGroup&&c.country.toLowerCase().indexOf(needle)>=0;}):groups[selected].items;
     cursor=clamp(cursor,rows.length-1);
     if(!rows.length && zone!=='groups')zone='search';
   }
@@ -92,14 +134,20 @@
   function render(){
     if(phase!=='guide')return;
     $('manage').classList.toggle('active',zone==='manage');
+    $('groupMode').classList.toggle('active',zone==='groupMode');
     $('searchBtn').className=zone==='search'?'active':'';
-    $('searchTitle').textContent=query?'“'+query+'” · '+rows.length:'Search channels';
+    $('searchTitle').textContent=query?'“'+query+'” · '+rows.length:(canGroup?'Search channels or countries':'Search channels');
     var start=windowStart(gpos,groups.length,8);
+    show($('groupPager'),groups.length>8);
+    $('groupPage').textContent=(start+1)+'–'+Math.min(start+8,groups.length)+' / '+groups.length;
     var holder=$('groups');holder.textContent='';
     groups.slice(start,start+8).forEach(function(g,i){
       var n=start+i;
       var item=button(null,'item'+(n===selected?' selected':'')+(zone==='groups'&&n===gpos?' active':''),function(){pickGroup(n);});
       if(g.icon)putIcon(item,g.icon);
+      if(g.name.length>14)item.classList.add('longName');
+      if(n===1)item.classList.add('endPinned');
+      item.title=g.name;
       item.appendChild(el('span',g.name));
       item.appendChild(el('em',g.items.length));
       holder.appendChild(item);
@@ -122,7 +170,7 @@
     show($('prev'),rows.length>8);show($('next'),rows.length>8);
     $('counter').textContent=rows.length?(cursor+1)+' / '+rows.length:'';
     var c=rows[cursor];
-    $('category').textContent=c?c.group:'';
+    $('category').textContent=c?description(c):'';
     $('name').textContent=c?c.name:(query?'No channels found':'No favourites yet');
     $('explain').textContent=!c?'':sample?'Press OK to test picture and sound. Choose Playlists to add your channels.':'Press OK to watch. Use ↑ ↓ to change channels while watching.';
     show($('actions'),!!c);
@@ -159,7 +207,7 @@
     clearTimeout(hudTimer);
     if(!full||!current)return;
     $('hudName').textContent=current.name;
-    $('hudGroup').textContent=two(current.number)+'   /   '+current.group+'    ·    ↑ ↓  Change channel';
+    $('hudGroup').textContent=two(current.number)+'   /   '+description(current)+'    ·    ↑ ↓  Change channel';
     putIcon($('hudPlay'),state==='playing'||state==='loading'?'pause':'play');
     putIcon($('hudFav'),'star');
     $('hudFav').classList.toggle('liked',!!favourites[current.id]);
@@ -272,12 +320,20 @@
   function navigate(k,back,ok){
     if(back){
       if(query){query='';cursor=0;zone='list';filter();}
-      else if(zone==='actions'||zone==='groups')zone=rows.length?'list':'search';
+      else if(zone==='actions'||zone==='groups'||zone==='groupMode')zone=rows.length?'list':'search';
       else if(selected)pickGroup(0);
       else return library(false);
-    }else if(k===33||k===34)return page(k===33?-8:8);
-    else if(zone==='groups'){
-      if(k===38||k===40)gpos=cycle(gpos+(k===38?-1:1),groups.length);
+    }else if(k===33||k===34){
+      if(zone==='groups')return groupPage(k===33?-8:8);
+      return page(k===33?-8:8);
+    }else if(zone==='groupMode'){
+      if(ok)return switchGroups();
+      if(k===40){zone='groups';gpos=0;}
+      if(k===38){zone='groups';gpos=groups.length-1;}
+      if(k===39)zone='search';
+    }else if(zone==='groups'){
+      if(canGroup&&k===38&&gpos===0)zone='groupMode';
+      else if(k===38||k===40)gpos=cycle(gpos+(k===38?-1:1),groups.length);
       if(k===39||ok)return pickGroup(gpos);
     }else if(zone==='manage'){
       if(ok)return library(false);
@@ -358,6 +414,8 @@
   click('manage',function(){library(false);});
   click('watch',watch);click('fav',favourite);click('sound',sound);
   click('leave',function(){closePlayer();});click('hudFav',favourite);click('hudSound',sound);click('hudPlay',toggle);
+  click('groupMode',switchGroups);
+  click('groupPrev',function(){groupPage(-8);});click('groupNext',function(){groupPage(8);});
   click('searchBtn',search);click('prev',function(){page(-8);});click('next',function(){page(8);});
   function wheel(node,fn){
     node.addEventListener('wheel',function(e){

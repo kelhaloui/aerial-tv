@@ -2,6 +2,14 @@
 
 [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
 
+## Choose a country
+
+Open **Worldwide channels** for all languages or **All Arabic channels** for the Arabic collections. Press **Left** from the channel list, move up or down to a country and press **OK**. Morocco and Algeria appear first after All channels and Favourites, followed by other countries alphabetically. The number beside each country counts distinct stream links.
+
+Choose **Countries** at the top of the sidebar to switch to **Genres**. Search can find a country or channel across the whole guide. Use the group arrows or Page Up and Page Down in the sidebar to move faster.
+
+The guide groups channels by the country in IPTV-org’s channel identifier. **Browse IPTV-org → By country** still opens the provider’s regional playlists, which can include channels from other countries. Entries without a recognised country code remain under **Other** and **All channels**.
+
 ## Watch IPTV-org
 
 On the TV, open the player and press OK on **All Arabic channels**. The player reads the [Arabic](https://iptv-org.github.io/iptv/languages/ara.m3u), [Standard Arabic](https://iptv-org.github.io/iptv/languages/arb.m3u) and [Egyptian Arabic](https://iptv-org.github.io/iptv/languages/arz.m3u) lists on demand and removes duplicate stream URLs. Choose a channel and press OK to watch.
