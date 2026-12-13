@@ -124,3 +124,24 @@ footer{display:none}#actions button{min-height:44px;padding:8px}
  #home #worldwideBtn{padding-left:12px;padding-right:12px;font-size:15px}
  #home #worldwideBtn .icon{display:none}
 }
+#home #repoLists .worldLabel{margin-left:auto;opacity:.85;font-size:.89em;font-weight:500}
+#home #repoLists .choice:before{margin-right:1em}
+#home #repoLists .choice:focus:before{box-shadow:0 0 0 .13em #123337,inset 0 1px 2px #ffffff85}
+#home #repoLists #repoStatus{margin-top:2.3vh}
+#home #repoLists #uploadHelp{max-width:37vw}
+@media(min-width:901px) and (min-aspect-ratio:6/5){
+ #home .shell{padding-top:3.4vh;padding-bottom:3.4vh}
+ #home .logoBar{margin-bottom:3.5vh}
+ #home #repoLists .choice{min-height:6.95vh;margin-bottom:1.15vh;padding-top:.54em;padding-bottom:.54em}
+ #home #repoLists #listChoices{max-height:16vh}
+ #home #repoLists .repoActions{margin-bottom:1.75vh}
+ #home #repoLists #uploadHelp{margin-bottom:0}
+}
+@media(max-width:900px),(max-aspect-ratio:6/5){
+ #home #repoLists #uploadHelp{max-width:none}
+ #home #repoLists .choice:before{margin-right:.65em}
+}
+@media(max-width:420px){
+ #home #repoLists .choice,#home #extras .choice{font-size:15px;padding-left:12px;padding-right:12px}
+ #home #repoLists .worldLabel{font-size:12px}
+}

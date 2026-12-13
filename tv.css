@@ -87,4 +87,38 @@ footer span:not(:last-child){margin-right:2.1vw}
   #name{font-size:2.1vw}#category{margin-top:1.5vh}#actions{margin-top:1.4vh}
   #explain{font-size:1.2vw}.entry{padding:1.5vw}#keypad button{height:3.6vw}
 }
-
+/* Colour buttons use the same order as the remote. */
+.keyRed:before,.keyGreen:before,.keyYellow:before,.keyBlue:before{
+  content:"";display:inline-block;flex:none;width:.78em;height:.78em;margin-right:.65em;
+  border-radius:50%;box-shadow:0 0 0 1px #07101f70,inset 0 1px 2px #ffffff85
+}
+.keyRed:before{background:#ff615e}
+.keyGreen:before{background:#39d876}
+.keyYellow:before{background:#ffcf40}
+.keyBlue:before{background:#519cfe}
+.remoteBar,.remoteBar button{display:flex;align-items:center}
+.remoteBar button{white-space:nowrap;justify-content:center;font-size:1.34vw;font-weight:600;border-radius:.6vw;color:#edf3fa;line-height:1.25;padding:.62em .72em}
+.remoteBar button:hover,.remoteBar button:focus{background:#23364a}
+#guideKeys{margin-left:-.85vw}
+footer span:not(:last-child){margin-right:1.25vw}
+footer{white-space:nowrap}
+#hud .remoteBar button{font-size:1.52vw;margin-right:.75vw}
+#hudFav.liked{color:#ffda83}
+#searchKeys{margin-top:1vw;justify-content:space-between}
+#channels{height:55.6vh}
+#progress{height:.38vh;border-radius:1vh;background:#27384a;overflow:hidden;margin:.35vh .15vw 0}
+#position{height:100%;min-width:.6vw;background:#77edc7;border-radius:1vh}
+#channelPager{font-size:1.21vw;justify-content:space-between;height:4.5vh;font-variant-numeric:tabular-nums}
+#channelPager button{font-size:1em;line-height:1.25;white-space:nowrap;padding:.24em .46em;background:#182637;color:#d0dfed;border-radius:.38em}
+#channelPager button:hover{background:#263b50;color:#8af8ce}
+#counter{flex-grow:1}
+#fastPage{margin-left:1vw}
+@media(max-aspect-ratio:4/3){footer{font-size:1.15vw}}
+@media(max-width:600px) and (orientation:portrait){
+ #channels{height:auto}
+ #channelPager{font-size:11px;height:32px}
+ #channelPager button{padding:.24em .35em}
+ #searchKeys button,#hud .remoteBar button{font-size:12px;padding:.5em}
+ #hud .remoteBar{flex-wrap:wrap}
+ #hud .remoteBar button{margin:.2em}
+}

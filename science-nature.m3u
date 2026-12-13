@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="NASAPlus.us@SD" group-title="Science",NASA+
+https://ee119c17e6ed643893ff6ae377fe0693.7wzuvg.channel-assembly.mediatailor.us-east-1.amazonaws.com/v1/channel/NASAPrime/NASAPlus.m3u8
+#EXTINF:-1 tvg-id="AxialSeamount.us@SD" group-title="Nature",Axial Seamount • scheduled camera
+https://stream.ocean.washington.edu/camhdLive/camhdWSE/playlist.m3u8

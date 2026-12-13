@@ -1,0 +1,11 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="AL24News.dz@SD" group-title="News",AL24 News (adaptive)
+https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/playlist.m3u8
+#EXTINF:-1 tvg-id="AlQuranAlKareemTV.sa@SD" group-title="Religious",Al Quran Al Kareem • Makkah
+https://win.holol.com/live/quran/playlist.m3u8
+#EXTINF:-1 tvg-id="AlSunnahAlNabawiyahTV.sa@SD" group-title="Religious",Al Sunnah Al Nabawiyah • Madinah
+https://win.holol.com/live/sunnah/playlist.m3u8
+#EXTINF:-1 tvg-id="QatarTelevision.qa@SD" group-title="General",Qatar TV
+https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8
+#EXTINF:-1 tvg-id="QatarTelevision2.qa@SD" group-title="General",Qatar TV 2
+https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8

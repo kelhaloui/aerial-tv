@@ -2,6 +2,14 @@
 
 [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
 
+## Faster navigation
+
+Press **Green** to go down eight channels or **Red** to go up eight. Hold **Up** or **Down** to move faster. For a long list, **Right** enters page mode. Use **Up** or **Down** to jump and **OK** to return to normal browsing. **Yellow** toggles a favourite and **Blue** opens search.
+
+On Home, **Yellow** opens [Arabic highlights](./arabic-highlights.m3u) and [Science & nature](./science-nature.m3u). The Arabic guide includes the first list and Worldwide includes both. Public directory and GitHub playlists skip recognised adult labels. Live programmes and incomplete metadata make this an imperfect filter.
+
+[Read the release notes and full colour key guide](./RELEASE_NOTES.md)
+
 ## Choose a country
 
 Open **Worldwide channels** for all languages or **All Arabic channels** for the Arabic collections. Press **Left** from the channel list, move up or down to a country and press **OK**. Morocco and Algeria appear first after All channels and Favourites, followed by other countries alphabetically. The number beside each country counts distinct stream links.
@@ -16,7 +24,7 @@ On the TV, open the player and press OK on **All Arabic channels**. The player r
 
 **Browse IPTV-org** includes **Arab world** for the wider region in all languages, a UK shortcut, countries, languages, categories and a worldwide list. Use Up and Down to browse, Left and Right to jump by initial, or search by name. **Playlists** takes you back to your last selection.
 
-Playlist links come from the [IPTV-org directory](https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md). The directory labels are bundled with the player. Each playlist is fetched from the project when selected. No playlist upload or TV sign-in is needed. Only public HTTPS entries that can be opened without custom request headers appear. Streams may go offline, change or be restricted by location or browser.
+Playlist links come from the [IPTV-org directory](https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md). The directory labels are bundled with the player. Each playlist is fetched from the project when selected. No playlist upload or TV sign-in is needed. Aerial skips insecure HTTP entries and streams that require custom request headers. Streams may go offline, change or be restricted by location or browser.
 
 ## Add public M3U playlists
 
