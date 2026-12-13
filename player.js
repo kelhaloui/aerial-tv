@@ -6,6 +6,24 @@
     try { return !!lib && lib.isSupported(); } catch (_) { return false; }
   }
 
+  // Load the much less common MPEG-DASH decoder only for a selected MPD.
+  var dashQueue=null;
+  function loadDash(callback) {
+    if(root.dashjs && root.dashjs.MediaPlayer)return callback(root.dashjs);
+    if(dashQueue){dashQueue.push(callback);return;}
+    dashQueue=[callback];
+    var element=document.createElement('script');
+    function complete() {
+      element.onload=element.onerror=null;
+      var queue=dashQueue;
+      dashQueue=null;
+      queue.forEach(function(fn){fn(root.dashjs);});
+    }
+    element.src='./dash.all.min.js';
+    element.onload=element.onerror=complete;
+    document.head.appendChild(element);
+  }
+
   root.createPlayer = function (video, onState) {
     var channel = null, active = null, state = '', message = '';
 
@@ -127,7 +145,19 @@
       waiting(run, text);
       if (active !== run) return;
       try {
-        if (mode === 'hls') {
+        if (mode === 'dash') {
+          loadDash(function(lib){
+            if(active!==run)return;
+            if(!lib||!lib.MediaPlayer)return failed(run,true);
+            try {
+              var engine=run.engine=lib.MediaPlayer().create();
+              var events=lib.MediaPlayer.events;
+              engine.on(events.STREAM_INITIALIZED,ready);
+              engine.on(events.ERROR,function(){if(active===run)failed(run,true);});
+              engine.initialize(video,channel.url,false);
+            }catch(err){failed(run,false);}
+          });
+        } else if (mode === 'hls') {
           var Hls = root.Hls;
           var hls = run.engine = new Hls({
             enableWorker: false, lowLatencyMode: false, maxBufferLength: 20,
@@ -168,6 +198,7 @@
       if (type === 'hls' && !nativeSupport('application/vnd.apple.mpegurl') &&
           !nativeSupport('application/x-mpegURL') && supports(root.Hls)) mode = 'hls';
       if (type === 'ts' && supports(root.mpegts)) mode = 'ts';
+      if (/\.mpd(?:[?#]|$)/i.test(url)) mode=nativeSupport('application/dash+xml')?'native':'dash';
       start(mode, 'Connecting…');
     }
 

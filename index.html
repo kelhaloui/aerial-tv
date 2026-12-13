@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091720">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self' https: blob:; media-src 'self' https: blob:; img-src 'self' data:; worker-src 'self' blob:; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>Aerial TV</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css">
-<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css?v=2">
+<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css?v=3">
 </head><body>
 <div id="home">
  <div class="shell">
@@ -24,16 +24,38 @@
      <p class="fine privacy">Play directly on this TV. No PC needs to stay on.</p>
    </div>
    <div class="slide" id="repoLists">
-     <h1>GitHub playlists</h1>
-     <p id="repoStatus" role="status"></p>
+     <h1>Live TV</h1>
+     <p class="introLine">Watch public channels from IPTV-org.</p>
+     <button class="choice" id="iptvArabic" data-icon="play">All Arabic channels <span class="arabicTag" lang="ar" dir="rtl">القنوات العربية</span></button>
+     <button class="choice" id="openIPTV" data-icon="tv">Browse IPTV-org</button>
+     <p id="repoStatus" class="fine" role="status"></p>
      <div id="listChoices" class="stack"></div>
      <div class="inline repoActions">
        <button class="minor" id="repoRefresh" data-icon="rotate">Refresh</button>
        <button class="minor" id="moreOptions" data-icon="group">More options</button>
      </div>
      <a class="choice" id="uploadPublic" data-icon="upload" href="https://github.com/kelhaloui/aerial-tv/upload/main/playlists" rel="noopener noreferrer" target="_blank">Upload to GitHub</a>
-     <p class="fine" id="uploadHelp" hidden>Choose your files, click <strong>Commit changes</strong>, then wait a few minutes and select <strong>Refresh</strong> here.</p>
-     <p class="fine" id="publicNote">This folder is public. Only share lists with public HTTPS links.</p>
+     <p class="fine" id="uploadHelp" hidden>You can also upload public M3U or M3U8 files and choose <strong>Refresh</strong> after publishing.</p>
+   </div>
+   <div class="slide" id="iptvHub" hidden>
+     <h1>IPTV-org</h1>
+     <p class="fine">Choose a collection. Some channels only work in certain regions or browsers.</p>
+     <button class="choice" id="iptvArabWorld" data-icon="tv">Arab world <span class="arabicTag" lang="ar" dir="rtl">العالم العربي</span></button>
+     <button class="choice" id="iptvUK" data-icon="tv">United Kingdom</button>
+     <button class="choice" id="iptvCountries" data-icon="group">By country</button>
+     <button class="choice" id="iptvLanguages" data-icon="group">By language</button>
+     <button class="choice" id="iptvCategories" data-icon="group">By category</button>
+     <button class="choice" id="iptvAll" data-icon="play">Worldwide channels</button>
+     <button class="minor" id="iptvHome" data-icon="back">Back</button>
+   </div>
+   <div class="slide" id="iptvBrowse" hidden>
+     <h1 id="iptvTitle">Countries</h1>
+     <input id="iptvFilter" type="text" aria-label="Filter playlists" placeholder="Search" autocomplete="off" spellcheck="false" maxlength="60">
+     <div id="iptvChoices" class="stack"></div>
+     <div class="inline">
+       <button class="minor" id="iptvBack" data-icon="back">Back</button>
+       <p id="lettersHint" class="fine">Use ← → to jump by letter</p>
+     </div>
    </div>
    <div class="slide" id="repoUnlock" hidden>
      <h1>Unlock playlist</h1>
@@ -143,6 +165,6 @@
 
 <script src="./common.js"></script><script src="./library.js"></script>
 <script src="./hls.min.js"></script>
-<script src="./mpegts.js"></script><script src="./player.js"></script>
-<script src="./guide.js"></script><script src="./lock.js"></script><script src="./app.js?v=2"></script>
+<script src="./mpegts.js"></script><script src="./player.js?v=3"></script>
+<script src="./guide.js"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./app.js?v=3"></script>
 </body></html>

@@ -76,3 +76,28 @@ footer{display:none}#actions button{min-height:44px;padding:8px}
 #home #publicNote{color:#b9cddc}
 @media(max-width:900px),(max-aspect-ratio:6/5){#uploadPublic{font-size:17px}}
 @media(max-width:380px){#home .repoActions .minor{padding:.75em .6em}}
+#home #repoStatus{font-weight:600;letter-spacing:.025em;color:#bed8da;margin:2.5vh 0 1.4vh}
+#home .introLine{margin-bottom:2.7vh}
+#home .arabicTag{margin-left:auto;padding-left:.5em;font-size:1.05em;line-height:1.35}
+#home #iptvHub .choice{min-height:3.85vw;padding-top:.62em;padding-bottom:.62em}
+#home #iptvHub p{margin-bottom:2.6vh}
+#iptvChoices{max-height:43vh;overflow-y:auto;padding:5px;margin:-5px;scroll-padding:6px}
+#home #iptvFilter{margin:1.3vh 0 2vh}
+#home #iptvChoices .choice{min-height:3.8vw;padding:.55em 1em}
+#home #iptvChoices button:focus{scroll-margin:5px}
+#home #lettersHint{margin:1.5vh 0 0 auto}
+#home #iptvBrowse .minor{padding-left:0}
+#home #iptvArabic,#home #openIPTV{font-weight:600}
+#home #repoLists #listChoices{max-height:22vh}
+#mode{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px),(max-aspect-ratio:6/5){
+ #home #iptvHub .choice,#home #iptvChoices .choice{min-height:48px}
+ #home .arabicTag{font-size:16px}
+ #home #iptvArabic,#home #iptvArabWorld{padding-left:12px;padding-right:12px}
+}
+@media(max-width:420px){
+ #home #iptvArabic{font-size:15px}
+ #home #iptvArabic .icon{display:none}
+ #home .arabicTag{font-size:14px}
+ #mode{max-width:24vw}
+}

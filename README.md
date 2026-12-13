@@ -2,6 +2,14 @@
 
 [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
 
+## Watch IPTV-org
+
+On the TV, open the player and press OK on **All Arabic channels**. The player reads the [Arabic](https://iptv-org.github.io/iptv/languages/ara.m3u), [Standard Arabic](https://iptv-org.github.io/iptv/languages/arb.m3u) and [Egyptian Arabic](https://iptv-org.github.io/iptv/languages/arz.m3u) lists on demand and removes duplicate stream URLs. Choose a channel and press OK to watch.
+
+**Browse IPTV-org** includes **Arab world** for the wider region in all languages, a UK shortcut, countries, languages, categories and a worldwide list. Use Up and Down to browse, Left and Right to jump by initial, or search by name. **Playlists** takes you back to your last selection.
+
+Playlist links come from the [IPTV-org directory](https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md). The directory labels are bundled with the player. Each playlist is fetched from the project when selected. No playlist upload or TV sign-in is needed. Only public HTTPS entries that can be opened without custom request headers appear. Streams may go offline, change or be restricted by location or browser.
+
 ## Add public M3U playlists
 
 1. Sign in to GitHub on your computer. [Choose one or more .m3u or .m3u8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) and click **Commit changes** on the main branch. Put files directly in the playlists folder.
@@ -20,4 +28,4 @@ An [optional protection page](https://kelhaloui.github.io/aerial-tv/protect.html
 
 ## Components
 
-Playback uses hls.js and mpegts.js. Licence notices for these libraries, es6-promise and events are included alongside the player.
+Playback uses hls.js, mpegts.js and [dash.js](https://github.com/Dash-Industry-Forum/dash.js) 5.3.0 (loaded for MPEG-DASH only). Licence notices for these libraries, es6-promise and events are included alongside the player.

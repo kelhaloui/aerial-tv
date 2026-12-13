@@ -34,7 +34,13 @@
     page('welcome');
   }
   window.openLibrary=function(){
-    if(screen==='repoLists'||screen==='repoUnlock')repoMenu();
+    if(screen==='iptvBrowse'){
+      if(!lastChoice||lastChoice.parentNode!==$('iptvChoices'))lastChoice=$('iptvChoices').firstChild;
+      page('iptvBrowse',lastChoice);
+      if(lastChoice)lastChoice.scrollIntoView({block:'nearest'});
+    }
+    else if(screen==='iptvHub')openHub();
+    else if(screen==='repoLists'||screen==='repoUnlock')repoMenu();
     else menu();
   };
   function play(list,demo){
@@ -147,11 +153,100 @@
     b.appendChild(label);b.onclick=function(){pickRepoFile(entry);};
     $('listChoices').appendChild(b);
   }
+  // The static directory holds names and codes only. Load each fresh M3U on demand.
+  var feedRoot='https://iptv-org.github.io/iptv/', section='', lastHub=null, lastChoice=null;
+  var sectionNames={countries:'Countries',languages:'Languages',categories:'Categories'};
+  function openHub(){
+    page('iptvHub',lastHub||$('iptvArabWorld'));
+  }
+  function openFeeds(paths,label){
+    var batch=++generation,next=0,seen=Object.create(null),items=[],missing=0;
+    if(screen==='iptvHub')lastHub=document.activeElement;
+    if(screen==='iptvBrowse')lastChoice=document.activeElement;
+    function collect(){
+      if(batch!==generation)return;
+      if(next===paths.length){
+        if(!items.length)return note('No compatible streams could be loaded. Check the connection or choose another IPTV-org list.');
+        if(paths.length>1)items.sort(function(a,b){return a.name.localeCompare(b.name);});
+        play(items);
+        $('mode').textContent=label+(missing?' · Partial list':'');
+        return;
+      }
+      var url=feedRoot+paths[next++]+'.m3u';
+      note('Opening '+label+'…'+(paths.length>1?' '+next+' / '+paths.length:''),true);
+      fetchPublic(url,10*1024*1024,function(data){
+        if(batch!==generation)return;
+        try{
+          if(!/^\s*#EXTM3U\b/i.test(data))throw new Error('Missing playlist header');
+          AerialList.parse(data,url).channels.forEach(function(channel){
+            if(!seen[channel.src]){
+              seen[channel.src]=true;
+              items.push(channel);
+            }
+          });
+        }catch(e){missing++;}
+        collect();
+      },function(){missing++;collect();});
+    }
+    collect();
+  }
+  function directoryButton(pair){
+    var b=document.createElement('button'),span=document.createElement('span');
+    b.className='choice';span.textContent=pair[1];b.appendChild(span);
+    b.onclick=function(){openFeeds([section+'/'+pair[0]],pair[1]);};
+    return b;
+  }
+  function renderDirectory(){
+    var query=$('iptvFilter').value.toLowerCase().trim(),target=$('iptvChoices');
+    var table=window.AerialDirectory&&window.AerialDirectory[section],frag=document.createDocumentFragment();
+    target.textContent='';lastChoice=null;
+    if(!table)return note('The IPTV-org directory could not load. Reopen Aerial and try again.');
+    table.forEach(function(pair){
+      if(pair[1].toLowerCase().indexOf(query)>=0||pair[0]===query)frag.appendChild(directoryButton(pair));
+    });
+    target.appendChild(frag);target.scrollTop=0;
+    $('lettersHint').textContent=target.firstChild?'Use ← → to jump by letter':'No matches. Try a shorter name.';
+  }
+  function browse(kind,from){
+    lastHub=from;section=kind;
+    $('iptvFilter').value='';$('iptvFilter').placeholder='Search '+sectionNames[kind].toLowerCase();
+    $('iptvTitle').textContent=sectionNames[kind];
+    page('iptvBrowse');
+    renderDirectory();
+    focus($('iptvChoices').firstChild||$('iptvFilter'));
+  }
+  function jumpLetter(direction){
+    var choices=$('iptvChoices'),cur=document.activeElement;
+    if(!cur||cur.parentNode!==choices)return false;
+    var begin=cur.textContent.charAt(0).toUpperCase(),n=cur;
+    do{
+      n=direction>0?(n.nextSibling||choices.firstChild):(n.previousSibling||choices.lastChild);
+    }while(n!==cur && n.textContent.charAt(0).toUpperCase()===begin);
+    if(direction<0)while(n.previousSibling&&n.previousSibling.textContent.charAt(0).toUpperCase()===n.textContent.charAt(0).toUpperCase())n=n.previousSibling;
+    n.focus();n.scrollIntoView({block:'nearest'});return true;
+  }
+  $('iptvArabic').onclick=function(){
+    openFeeds(['languages/ara','languages/arb','languages/arz'],'All Arabic channels');
+  };
+  $('openIPTV').onclick=function(){lastHub=null;openHub();};
+  $('iptvHome').onclick=function(){repoMenu();focus($('openIPTV'));};
+  $('iptvBack').onclick=openHub;
+  $('iptvFilter').oninput=function(){
+    if(downloading){generation++;downloading.abort();downloading=null;}
+    note('');renderDirectory();
+  };
+  $('iptvCountries').onclick=function(){browse('countries',this);};
+  $('iptvLanguages').onclick=function(){browse('languages',this);};
+  $('iptvCategories').onclick=function(){browse('categories',this);};
+  $('iptvUK').onclick=function(){openFeeds(['countries/uk'],'United Kingdom');};
+  $('iptvArabWorld').onclick=function(){openFeeds(['regions/arab'],'Arab world');};
+  $('iptvAll').onclick=function(){openFeeds(['index'],'Worldwide channels');};
+
   var recentFiles=null,updated=0;
   function repoMenu(force){
     clearLock();
     var choices=$('listChoices'),status=$('repoStatus');
-    choices.textContent='';status.textContent='Looking for playlists…';
+    choices.textContent='';status.textContent='Checking GitHub playlists…';
     show($('uploadHelp'),false);
     page('repoLists');
     function render(entries,offline){
@@ -160,8 +255,8 @@
       choices.scrollTop=0;
       show($('uploadHelp'),!entries.length);
       if(offline)status.textContent=entries.length?'Showing the last list of files. Select Refresh to try GitHub again.':'Could not reach the GitHub folder. Try Refresh in a moment.';
-      else status.textContent=entries.length?'Choose a playlist, then select a channel to watch.':'Upload public M3U or M3U8 files from your computer. They’ll appear here after GitHub publishes them.';
-      if(choices.firstChild && document.activeElement===$('repoRefresh'))focus(choices.firstChild);
+      else status.textContent=entries.length?'Your GitHub playlists':'GitHub playlists';
+      if(force&&choices.firstChild&&document.activeElement===$('iptvArabic'))focus(choices.firstChild);
     }
     // Keep switching between lists quick. Refresh always requests the current directory.
     if(!force && recentFiles && Date.now()-updated<45000)return render(recentFiles,false);
@@ -242,7 +337,15 @@
     if(field&&document.activeElement.tagName==='TEXTAREA'&&k===13)return;
     if(field&&(k===8||k===37||k===39))return;
     if((k===27||k===8||k===10009||k===461||e.key==='GoBack')&&screen!=='repoLists'){
-      e.preventDefault();if(screen==='repoUnlock'||screen==='welcome')repoMenu();else menu();return;
+      e.preventDefault();
+      if(screen==='iptvBrowse')openHub();
+      else if(screen==='iptvHub')$('iptvHome').click();
+      else if(screen==='repoUnlock'||screen==='welcome')repoMenu();
+      else menu();
+      return;
+    }
+    if(screen==='iptvBrowse'&&(k===37||k===39)&&jumpLetter(k===39?1:-1)){
+      e.preventDefault();return;
     }
     var items=controls(),pos=items.indexOf(document.activeElement);
     if(k>=37&&k<=40){
