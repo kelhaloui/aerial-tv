@@ -145,3 +145,7 @@ footer{display:none}#actions button{min-height:44px;padding:8px}
  #home #repoLists .choice,#home #extras .choice{font-size:15px;padding-left:12px;padding-right:12px}
  #home #repoLists .worldLabel{font-size:12px}
 }
+#home .sourceNote{margin-left:auto;font-size:.88em;font-weight:500;opacity:.85}
+@media(max-width:460px){
+ #home #extras .sourceNote,#home #openExtras .worldLabel{display:none}
+}

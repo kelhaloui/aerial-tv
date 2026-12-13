@@ -6,7 +6,15 @@
 
 Press **Green** to go down eight channels or **Red** to go up eight. Hold **Up** or **Down** to move faster. For a long list, **Right** enters page mode. Use **Up** or **Down** to jump and **OK** to return to normal browsing. **Yellow** toggles a favourite and **Blue** opens search.
 
-On Home, **Yellow** opens [Arabic highlights](./arabic-highlights.m3u) and [Science & nature](./science-nature.m3u). The Arabic guide includes the first list and Worldwide includes both. Public directory and GitHub playlists skip recognised adult labels. Live programmes and incomplete metadata make this an imperfect filter.
+On Home, **Yellow** opens **Extra playlists**. Choose **Free-TV**, **TDTChannels**, [Arabic highlights](./arabic-highlights.m3u) or [Science & nature](./science-nature.m3u). The green **Worldwide channels** shortcut includes all four sources alongside IPTV-org. The red **All Arabic channels** shortcut includes the Arabic streams.
+
+## How the guides update
+
+Opening a guide requests its current listings directly from [IPTV-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV) and [TDTChannels](https://github.com/LaQuay/TDTChannels). Aerial uses Free-TV’s M3U8 and the [official TDTChannels TV table](https://github.com/LaQuay/TDTChannels/blob/master/TELEVISION.md). The TV reads public links, with no channel proxy or private playlist upload. Browser caches can delay updates. If a source is unavailable, **Partial list** indicates that other feeds still loaded.
+
+The additions use direct HTTPS HLS and DASH streams. Aerial excludes marked on-demand groups, links requiring custom browser headers, recognised adult labels and known adult station IDs in the public catalogue. Live programmes and incomplete labels make this an imperfect filter. Distinct feeds for one broadcaster can appear separately.
+
+If a new source fails to play after the player's retries, its stream is hidden on this TV the next time you open the list for up to six hours. Choose **Refresh** on Home to try it again sooner. Aerial only stores an identifier and expiry time for this check. Channel availability varies by device and country.
 
 [Read the release notes and full colour key guide](./RELEASE_NOTES.md)
 
@@ -16,7 +24,7 @@ Open **Worldwide channels** for all languages or **All Arabic channels** for the
 
 Choose **Countries** at the top of the sidebar to switch to **Genres**. Search can find a country or channel across the whole guide. Use the group arrows or Page Up and Page Down in the sidebar to move faster.
 
-The guide groups channels by the country in IPTV-org’s channel identifier. **Browse IPTV-org → By country** still opens the provider’s regional playlists, which can include channels from other countries. Entries without a recognised country code remain under **Other** and **All channels**.
+Country grouping uses the station’s country attribute, IPTV-org identifier or a TDTChannels section and country label. **Browse IPTV-org → By country** still opens the provider’s regional playlists, which can include channels from other countries. Entries without a recognised country code remain under **Other** and **All channels**.
 
 ## Watch IPTV-org
 
@@ -41,6 +49,10 @@ Select **More options** for the playback test, a saved list, a file on your devi
 Use lists of public HTTPS streams up to 10 MiB and 50,000 channels. Playback depends on the TV’s codecs and web browser. The provider must allow browser requests, including cross-origin requests where needed. There is no server-side proxy, transcoding or DRM bypass. For a single HLS media manifest, use **Enter a link** with its original HTTPS address.
 
 An [optional protection page](https://kelhaloui.github.io/aerial-tv/protect.html) processes files locally. Protected playlists require Web Crypto in the TV browser. They use AES-256-GCM with a fresh random salt and IV and PBKDF2-SHA256 with 600,000 iterations. GitHub hosts the player and any files you commit. When you play, the device contacts the streaming provider directly.
+
+## Maintaining catalogue metadata
+
+The player uses a compact local index of [IPTV-org station and language metadata](https://github.com/iptv-org/api) alongside the live directory labels. With Node.js 22 or newer, run `node build-tags.cjs` to rebuild `channel-data.json` and `node catalogue.test.cjs` for offline checks. This metadata contains no stream URLs. Playback and guide updates on the TV require no Node installation.
 
 ## Components
 

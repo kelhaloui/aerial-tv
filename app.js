@@ -72,11 +72,7 @@
     if(!clean || /[\r\n]/.test(clean)||clean.length>8192)throw new Error('Enter a valid HTTPS link.');
     return AerialList.parse(clean).channels[0];
   }
-  // Public feeds can change upstream. Only their labels are available here.
-  function publicChannel(c){
-    var text=c.group+' '+c.name;
-    return !/(?:\b(?:adult(?:s|es)?|nsfw|xxx|erotica?|porn(?:o|ography)?|penthouse|playboy|sexy)\b|\b18\s*\+|fashion\s*tv\s*secrets|للكبار\s*فقط|إباحي)/i.test(text);
-  }
+  var sources=window.AerialSources;
   function loadLink(raw,single,fromRepo){
     var c;
     try{c=validateURL(raw);}catch(e){return note(e.message);}
@@ -105,7 +101,7 @@
           if(/^\s*(?:<|\{|\[)/.test(text))throw new Error('This link returned a page instead of a playlist. Check the address.');
           var parsed=AerialList.parse(text,req.responseURL||c.src);
           if(fromRepo){
-            var channels=parsed.channels.filter(publicChannel);
+            var channels=parsed.channels.filter(sources.publicChannel);
             if(!channels.length)throw new Error('No supported public channels found in this playlist.');
             play(channels);
           }
@@ -122,7 +118,7 @@
     lockedData=null;unlocking=false;
     $('lockPass').value='';$('unlockList').disabled=false;
   }
-  function fetchPublic(url,max,done,fail){
+  function fetchPublic(url,max,done,fail,timeout){
     var prev=downloading,req=downloading=new XMLHttpRequest();
     if(prev)prev.abort();
     function failed(reason){
@@ -130,7 +126,7 @@
       downloading=null;fail(reason);
     }
     try{
-      req.open('GET',url,true);req.timeout=24000;
+      req.open('GET',url,true);req.timeout=timeout||24000;
       req.onprogress=function(e){
         if(e.loaded>max&&req===downloading){failed('size');req.abort();}
       };
@@ -173,35 +169,42 @@
   if(window.AerialDirectory)window.AerialDirectory.countries.forEach(function(pair){countryNames[pair[0]]=pair[1];});
   function openFeeds(paths,label){
     var batch=++generation,next=0,seen=Object.create(null),items=[],missing=0;
+    var known=Object.create(null),arabicOnly=paths[0]==='languages/ara';
     if(screen==='iptvHub')lastHub=document.activeElement;
     if(screen==='iptvBrowse')lastChoice=document.activeElement;
     function collect(){
       if(batch!==generation)return;
       if(next===paths.length){
-        if(!items.length)return note('No compatible streams could be loaded. Check the connection or choose another playlist.');
+        if(!items.length)return note('No compatible streams could be loaded. Check the connection or select Refresh on Home.');
         if(paths[0].indexOf('languages/')===0&&paths.length>1)items.sort(function(a,b){return a.name.localeCompare(b.name);});
         play(items,false,paths[0].indexOf('countries/')!==0);
         $('mode').textContent=label+(missing?' · Partial list':'');
         return;
       }
-      var path=paths[next++]+'.m3u';
-      var url=path.indexOf('./')===0?new URL(path,location.href).href:feedRoot+path;
+      var source=paths[next++],path=source+'.m3u';
+      var url=sources.urls[source]||(path.indexOf('./')===0?new URL(path,location.href).href:feedRoot+path);
       note('Opening '+label+'…'+(paths.length>1?' '+next+' / '+paths.length:''),true);
       fetchPublic(url,10*1024*1024,function(data){
         if(batch!==generation)return;
         try{
-          if(!/^\s*#EXTM3U\b/i.test(data))throw new Error('Missing playlist header');
-          AerialList.parse(data,url,countryNames).channels.forEach(function(channel){
-            if(publicChannel(channel)&&!seen[channel.src]){
+          sources.read(source,data,url,countryNames,arabicOnly,known).forEach(function(channel){
+            if(sources.available(channel)&&!seen[channel.src]){
               seen[channel.src]=true;
               items.push(channel);
             }
           });
         }catch(e){missing++;}
         collect();
-      },function(){missing++;collect();});
+      },function(){missing++;collect();},sources.urls[source]?12000:24000);
     }
-    collect();
+    // Cache just the public metadata for this session. Continue with live labels if missing.
+    if(sources.ready())return collect();
+    note('Opening '+label+'…',true);
+    fetchPublic('./channel-data.json',1024*1024,function(text){
+      if(batch!==generation)return;
+      try{sources.metadata(text);}catch(e){missing++;}
+      collect();
+    },function(){missing++;collect();},6500);
   }
   function directoryButton(pair){
     var b=document.createElement('button'),span=document.createElement('span');
@@ -241,14 +244,16 @@
   var lastExtra=null;
   function extra(file,button){
     lastExtra=button;
-    openFeeds(['./'+file],button.getAttribute('data-title'));
+    openFeeds([sources.urls[file]?file:'./'+file],button.getAttribute('data-title'));
   }
   $('openExtras').onclick=function(){page('extras');};
   $('extraArabic').onclick=function(){extra('arabic-highlights',this);};
   $('extraScience').onclick=function(){extra('science-nature',this);};
+  $('freeTV').onclick=function(){extra('free',this);};
+  $('tdtTV').onclick=function(){extra('tdt',this);};
   $('extrasBack').onclick=function(){repoMenu();focus($('openExtras'));};
   $('iptvArabic').onclick=function(){
-    openFeeds(['languages/ara','languages/arb','languages/arz','./arabic-highlights'],'All Arabic channels');
+    openFeeds(['languages/ara','languages/arb','languages/arz','./arabic-highlights','free','tdt'],'All Arabic channels');
   };
   $('openIPTV').onclick=function(){lastHub=null;openHub();};
   $('iptvHome').onclick=function(){repoMenu();focus($('openIPTV'));};
@@ -262,7 +267,7 @@
   $('iptvCategories').onclick=function(){browse('categories',this);};
   $('iptvUK').onclick=function(){openFeeds(['countries/uk'],'United Kingdom');};
   $('iptvArabWorld').onclick=function(){openFeeds(['regions/arab'],'Arab world');};
-  $('worldwideBtn').onclick=$('iptvAll').onclick=function(){openFeeds(['index','./arabic-highlights','./science-nature'],'Worldwide channels');};
+  $('worldwideBtn').onclick=$('iptvAll').onclick=function(){openFeeds(['index','./arabic-highlights','./science-nature','free','tdt'],'Worldwide channels');};
 
   var recentFiles=null,updated=0;
   function repoMenu(force){
@@ -296,7 +301,7 @@
     },fallback);
   }
   $('githubBtn').onclick=$('backToLists').onclick=function(){repoMenu();};
-  $('repoRefresh').onclick=function(){repoMenu(true);};
+  $('repoRefresh').onclick=function(){sources.clearFailures();repoMenu(true);};
   $('moreOptions').onclick=menu;
   $('unlockList').onclick=function(){
     if(unlocking||!lockedData)return;

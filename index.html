@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091720">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self' https: blob:; media-src 'self' https: blob:; img-src 'self' data:; worker-src 'self' blob:; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>Aerial TV</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css">
-<link rel="stylesheet" href="./tv.css?v=5"><link rel="stylesheet" href="./library.css?v=5">
+<link rel="stylesheet" href="./tv.css?v=5"><link rel="stylesheet" href="./library.css?v=6">
 </head><body>
 <div id="home">
  <div class="shell">
@@ -28,7 +28,7 @@
      <p class="introLine">Use the colour buttons or choose a playlist.</p>
      <button class="choice keyRed" id="iptvArabic">All Arabic channels <span class="arabicTag" lang="ar" dir="rtl">القنوات العربية</span></button>
      <button class="choice keyGreen" id="worldwideBtn">Worldwide channels <span class="worldLabel">All languages</span></button>
-     <button class="choice keyYellow" id="openExtras">Extra playlists <span class="worldLabel">Public live TV</span></button>
+     <button class="choice keyYellow" id="openExtras">Extra playlists <span class="worldLabel">Free-TV · TDTChannels</span></button>
      <button class="choice keyBlue" id="openIPTV">Browse IPTV-org</button>
      <p id="repoStatus" class="fine" role="status"></p>
      <div id="listChoices" class="stack"></div>
@@ -41,9 +41,11 @@
    </div>
    <div class="slide" id="extras" hidden>
      <h1>Extra playlists</h1>
-     <p class="fine">These streams also appear in Worldwide channels. Arabic highlights are included in All Arabic channels.</p>
+     <p class="fine">Worldwide includes all four lists. Arabic streams also appear in All Arabic channels.</p>
      <button class="choice" id="extraArabic" data-title="Arabic highlights" data-icon="tv">Arabic highlights <span class="arabicTag" lang="ar" dir="rtl">قنوات عربية</span></button>
      <button class="choice" id="extraScience" data-title="Science &amp; nature" data-icon="tv">Science &amp; nature</button>
+     <button class="choice" id="freeTV" data-title="Free-TV" data-icon="group">Free-TV <span class="sourceNote">International</span></button>
+     <button class="choice" id="tdtTV" data-title="TDTChannels" data-icon="group">TDTChannels <span class="sourceNote">Spain &amp; international</span></button>
      <p class="fine">The Axial Seamount camera lights up for 14 minutes every three hours. Live news can include distressing images.</p>
      <button class="minor" id="extrasBack" data-icon="back">Back</button>
    </div>
@@ -189,8 +191,8 @@
 </div>
 <div id="toast" role="status" hidden></div>
 
-<script src="./common.js"></script><script src="./library.js?v=4"></script>
+<script src="./common.js"></script><script src="./library.js?v=6"></script>
 <script src="./hls.min.js"></script>
 <script src="./mpegts.js"></script><script src="./player.js?v=3"></script>
-<script src="./guide.js?v=5"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./app.js?v=5"></script>
+<script src="./guide.js?v=6"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./sources.js?v=6"></script><script src="./app.js?v=6"></script>
 </body></html>

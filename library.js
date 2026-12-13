@@ -106,7 +106,7 @@
   }
 
   function metadata(line) {
-    var name = '', group = '', countryCode = '', match, value, key;
+    var name = '', group = '', countryCode = '', country = '', station = '', match, value, key;
     var fields = /(?:^|\s)([\w.-]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^\s,'"]+))|,/g;
     while ((match = fields.exec(line))) {
       if (match[0] === ',') {
@@ -117,13 +117,15 @@
       value = (match[2] || match[3] || match[4] || '').replace(/\\(["'\\])/g, '$1');
       if (key === 'tvg-name') name = label(value);
       if (key === 'group-title') group = label(value);
+      if (key === 'tvg-country' && /^[a-z]{2}$/i.test(value)) country = value.toLowerCase();
       if (key === 'tvg-id') {
+        station = label(value.split('@')[0]).toLowerCase();
         // IPTV-org uses ChannelID.country@Feed. Never infer an origin from the CDN.
         var matchCode = /\.([a-z]{2})(?:@[^@]*)?$/i.exec(value);
         if (matchCode) countryCode = matchCode[1].toLowerCase();
       }
     }
-    return { name: name, group: group, countryCode: countryCode };
+    return { name: name, group: group, countryCode: country || countryCode, station: station };
   }
 
   function manifest(text, base) {
@@ -183,8 +185,10 @@
           src: stream.src,
           type: stream.type
         };
-        if (countryNames && info && info.countryCode && countryNames[info.countryCode]) {
-          channel.country = countryNames[info.countryCode];
+        if (countryNames && info) {
+          var code = info.countryCode === 'gb' ? 'uk' : info.countryCode;
+          if (code && countryNames[code]) channel.country = countryNames[code];
+          if (info.station) channel.station = info.station;
         }
         channels.push(channel);
       }

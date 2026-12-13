@@ -1,40 +1,26 @@
-# Aerial TV v1.0.0
+# Aerial TV v1.1.0
 
-[Open Aerial TV](https://kelhaloui.github.io/aerial-tv/?v=5) · [GitHub repository](https://github.com/kelhaloui/aerial-tv)
+[Open the updated player](https://kelhaloui.github.io/aerial-tv/?v=6) · [Previous release](https://github.com/kelhaloui/aerial-tv/releases/tag/v1.0.0)
 
-## Move faster through long lists
+## Two more live TV directories
 
-- **Green** moves down eight rows. **Red** moves up eight. The same buttons work in the country and genre sidebar.
-- With just the arrow pad, press **Right** on a list of more than eight channels. Use **Up** and **Down** to jump by eight. Press **OK** or **Left** to return to single rows, then **OK** to watch. A second **Right** opens the playback controls.
-- Hold **Down** or **Up** to increase the step size when the TV sends repeated keys. On lists over 500 entries, a sustained hold can move 40 rows per repeat. Release and tap to fine-tune.
-- **CH− / Page Down** and **CH+ / Page Up** move a page in the guide. During playback, channel keys still change one channel at a time. Enter a channel number and press **OK** to tune directly.
+- Press **Yellow** on Home for **Free-TV** or **TDTChannels**. Both can be opened independently.
+- Press **Green** for **Worldwide channels**. It now combines IPTV-org, both additional directories, Arabic highlights and Science & nature.
+- Press **Red** for **All Arabic channels**. Aerial checks language metadata, Arabic playlist IDs and language labels. **Morocco** and **Algeria** stay at the top of the country list.
+- Inside a guide, **Red** and **Green** page up and down, **Yellow** changes favourites and **Blue** opens search. With the arrow pad, press **Right**, page with **Up** or **Down** and press **OK** to resume browsing one row at a time.
 
-The guide shows your position, reuses the eight visible rows between page changes and fixes the country pager getting stuck on its first page.
+## How the catalogue works
 
-## Colour buttons
+Aerial checks [Free-TV’s M3U8](https://github.com/Free-TV/IPTV) and [TDTChannels’ public TV directory](https://github.com/LaQuay/TDTChannels/blob/master/TELEVISION.md) whenever the corresponding guide opens. A compact [IPTV-org](https://github.com/iptv-org/api) metadata file helps classify channels by genre and language. The TV plays the streams directly. No computer needs to stay on.
 
-| Screen | 🔴 Red | 🟢 Green | 🟡 Yellow | 🔵 Blue |
-| --- | --- | --- | --- | --- |
-| Home | All Arabic channels | Worldwide channels | Extra playlists | Browse IPTV-org |
-| Guide | Page up | Page down | Add or remove favourite | Search |
-| Watching | Channel list | Open favourites | Add or remove favourite | Search |
-| Search | Cancel | Done | Delete a character | Clear text |
+Aerial skips duplicate URLs, unencrypted links, video portal pages, labelled on-demand groups, incompatible request headers and recognised adult entries. This cannot classify every live programme. Different stream links for the same station can remain available. **Partial list** means one or more sources could not load.
 
-Use the on-screen controls if your TV browser reserves a remote key. On a computer, R, G, Y and B work on Home, in the guide and during playback. Search leaves those letters available for typing.
+If a new stream fails to play, press **OK** to retry. After a playback error, reopening the guide hides that link on this device for up to six hours. Choose **Refresh** on Home to bring it back sooner. A successful retry also restores it.
 
-## Two additional public M3U playlists
+## Release checks
 
-The streams play directly from the providers. Select **Extra playlists** on Home for the short lists.
+The test catalogue grew from 8,777 to **9,928 worldwide links** and from 309 to **351 Arabic links**. The totals count distinct stream URLs. Availability changes as providers update their lists. Only a sample was tested for moving video.
 
-- [Arabic highlights](https://kelhaloui.github.io/aerial-tv/arabic-highlights.m3u) includes [AL24 News](https://github.com/iptv-org/iptv/issues/18653) with adaptive quality, [Quran TV from Makkah and Sunnah TV from Madinah](https://www.mp3quran.net/api/v3/live-tv), and alternative links for [Qatar TV and Qatar TV 2](https://github.com/Free-TV/IPTV/blob/master/lists/qatar.md). These links also appear in **All Arabic channels**.
-- [Science & nature](https://kelhaloui.github.io/aerial-tv/science-nature.m3u) includes [NASA+](https://plus.nasa.gov/) and the [Axial Seamount underwater camera](https://oceanobservatories.org/streaming-underwater-video/). The camera normally lights up for 14 minutes every three hours.
+Playback checks included Medi1TV Arabic, Medi1TV Maghreb, Oman TV, Falestinona, Al Hadath and RTVE 24h in desktop Edge. Four additional URLs failed twice and were excluded. Some providers impose geographical or browser limits. Playback on the physical Hisense TV remains unverified.
 
-**Worldwide channels** includes both lists. Aerial removes duplicate URLs. Different feeds of the same broadcaster can appear separately. Public directory and GitHub playlists skip entries with recognised adult labels. Labels can be incomplete, and live news can include distressing scenes.
-
-## Playback and navigation checks
-
-- All seven additional streams showed moving video in the desktop Edge test. Providers may change links, restrict devices or limit access by region.
-- Simulated remote input covered all four colours, long presses, page boundaries, search, favourites, direct tuning and fullscreen playback. Country and genre tests included Morocco and Algeria. Local HLS, DASH and MP4 playback passed.
-- The physical Hisense remote and VIDAA browser were unavailable for testing. Colour buttons depend on which key events the browser passes to the page.
-
-Open the link above in the TV browser and bookmark it. If you still see the previous layout, reload the page. Your computer can stay off.
+Tests also covered country and genre navigation, colour buttons, search, favourites, duplicate removal, adult-labelled entries, failure recovery and a missing directory. Open the updated player link on the TV to pick up the release.
