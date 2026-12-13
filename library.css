@@ -69,3 +69,10 @@ footer{display:none}#actions button{min-height:44px;padding:8px}
 #home #lockName,#home #repoLists strong{overflow-wrap:anywhere;word-break:break-word}
 #home #repoStatus{margin-bottom:2.25vh}
 #home #repoLists .fine{margin:2vh 0}
+#home .repoActions{margin:1.4vh 0 2.4vh}
+#home .repoActions .minor{margin-top:0;padding:.75em 1em;background:#192d40e0;border:1px solid #446076}
+#home .repoActions .minor:focus{color:#052521;background:#81f1c7;border-color:#81f1c7}
+#uploadPublic{font-size:1.46vw;color:#9df7d5;background:#112c31ee;border-color:#418378}
+#home #publicNote{color:#b9cddc}
+@media(max-width:900px),(max-aspect-ratio:6/5){#uploadPublic{font-size:17px}}
+@media(max-width:380px){#home .repoActions .minor{padding:.75em .6em}}

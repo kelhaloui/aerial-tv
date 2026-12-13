@@ -1,25 +1,22 @@
 # Aerial TV
 
-[Open the player](https://kelhaloui.github.io/aerial-tv/) · [Protect a playlist](https://kelhaloui.github.io/aerial-tv/protect.html) · [Upload an encrypted file](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
+[Open Aerial TV](https://kelhaloui.github.io/aerial-tv/) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
 
-A standalone browser player for smart TVs. Open the player in your TV browser, bookmark it or add it to the home screen, and choose **Test playback**. Use the remote’s arrows and OK to select a channel. Back returns to the guide. Aerial includes two sample video formats and no live TV subscriptions.
+## Add public M3U playlists
 
-## Bring a playlist from a computer
+1. Sign in to GitHub on your computer. [Choose one or more .m3u or .m3u8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) and click **Commit changes** on the main branch. Put files directly in the playlists folder.
+2. Allow a few minutes for publishing. Open [Aerial](https://kelhaloui.github.io/aerial-tv/) in the TV browser or select **Refresh** if it is already open.
+3. Choose a filename and press OK. Select a channel and press OK to watch. Use **Playlists** to switch lists. Your computer can be off.
 
-1. Open **Protect a playlist** on the computer. Choose a .m3u or .m3u8 channel list, enter and confirm a long unique password of at least 12 characters, then select **Encrypt playlist**. Aerial cannot recover your password.
-2. Download the .aerial file. For multiple lists, choose a different neutral name for each. Filenames are public.
-3. Sign in to GitHub as a repository contributor. Use the upload link above to add **only** the .aerial file in the playlists folder. Choose **Commit changes** on main. Wait a few minutes for GitHub Pages to update.
-4. On the TV, open **GitHub playlists**. Refresh if needed. Select the filename, enter the password, then select **Unlock and watch**. Choose a channel and press OK. The decrypted list is kept for this session. The computer can be off.
-
-**This repository is public.** Everyone can download files and view earlier commits. Never upload passwords, access tokens or subscription links. The player also recognises plain .m3u and .m3u8 lists deliberately shared with the public. Only use content you have permission to play and share.
+No playlist password, encryption or TV sign-in is needed for public lists. This repository and its history are public. Only upload files you can share with everyone. Keep subscription links, tokens and passwords out of the repository.
 
 ## Other ways to watch
 
-Open a playlist file if the TV browser allows it, paste playlist text, or enter an HTTPS address. These options work locally on the device you use. Saving an unencrypted list stores its channel links in this browser. Other users of this device and pages on the same web origin may be able to read them. Use **Watch without saving** for sensitive lists. Under **Playlists**, remove a saved list to clear it and favourites.
+Select **More options** for the playback test, a saved list, a file on your device, pasted text or an HTTPS link. These options work locally on the device you use. Saving an unencrypted list stores its links in the browser. Other users of this device and pages on the same web origin may be able to read them. Choose **Watch without saving** for sensitive lists.
 
 Use lists of public HTTPS streams up to 10 MiB and 50,000 channels. Playback depends on the TV’s codecs and web browser. The provider must allow browser requests, including cross-origin requests where needed. There is no server-side proxy, transcoding or DRM bypass. For a single HLS media manifest, use **Enter a link** with its original HTTPS address.
 
-The protection page processes files locally. Protected playlists require Web Crypto in the TV browser. They use AES-256-GCM with a fresh random salt and IV and PBKDF2-SHA256 with 600,000 iterations. GitHub hosts the player and any files you commit. When you play, the device contacts the streaming provider directly.
+An [optional protection page](https://kelhaloui.github.io/aerial-tv/protect.html) processes files locally. Protected playlists require Web Crypto in the TV browser. They use AES-256-GCM with a fresh random salt and IV and PBKDF2-SHA256 with 600,000 iterations. GitHub hosts the player and any files you commit. When you play, the device contacts the streaming provider directly.
 
 ## Components
 

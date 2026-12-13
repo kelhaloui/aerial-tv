@@ -12,7 +12,7 @@
     try{el.focus({preventScroll:true});}catch(e){el.focus();}
   }
   function controls(){
-    var list=$(screen).querySelectorAll('button,input,textarea'), visible=[];
+    var list=$(screen).querySelectorAll('button,input,textarea,a[href]'), visible=[];
     for(var i=0;i<list.length;i++)if(list[i].offsetWidth && !list[i].disabled)visible.push(list[i]);
     return visible;
   }
@@ -27,13 +27,16 @@
   }
   function menu(){
     clearLock();
-    $('headline').textContent=saved?'Your playlist':'Add a playlist';
+    $('headline').textContent=saved?'Your playlist':'More options';
     $('blurb').textContent=saved?count(saved)+' saved in this browser. Play your channels or add a new list.':'Choose a GitHub playlist, enter a link or open a file. Your TV plays HTTPS streams directly.';
     show($('resumeList'),!!saved);show($('removeList'),!!saved);
     $('playlistLink').value='';$('lines').value='';$('picker').value='';payload=null;
     page('welcome');
   }
-  window.openLibrary=menu;
+  window.openLibrary=function(){
+    if(screen==='repoLists'||screen==='repoUnlock')repoMenu();
+    else menu();
+  };
   function play(list,demo){
     generation++;show(home,false);payload=null;
     Guide.open(list,!!demo);
@@ -62,7 +65,7 @@
     if(!clean || /[\r\n]/.test(clean)||clean.length>8192)throw new Error('Enter a valid HTTPS link.');
     return AerialList.parse(clean).channels[0];
   }
-  function loadLink(raw,single){
+  function loadLink(raw,single,fromRepo){
     var c;
     try{c=validateURL(raw);}catch(e){return note(e.message);}
     if(single||c.type==='ts'||c.type==='video'){
@@ -74,7 +77,7 @@
     function denied(){
       if(req!==downloading)return;
       downloading=null;
-      note('The provider did not allow this browser to read the list. Open the file here, or choose Play a single stream for an HLS link.');
+      note(fromRepo?'This playlist is not available yet. If you just uploaded it, wait a few minutes and select Refresh.':'The provider did not allow this browser to read the list. Open the file here, or choose Play a single stream for an HLS link.');
     }
     try{
       req.open('GET',c.src,true);req.timeout=20000;req.responseType='arraybuffer';
@@ -88,7 +91,9 @@
         try{
           var text=AerialList.decode(req.response);
           if(/^\s*(?:<|\{|\[)/.test(text))throw new Error('This link returned a page instead of a playlist. Check the address.');
-          preview(AerialList.parse(text,req.responseURL||c.src));
+          var parsed=AerialList.parse(text,req.responseURL||c.src);
+          if(fromRepo)play(parsed.channels);
+          else preview(parsed);
         }catch(e){note(e.message);}
       };
       req.onerror=req.ontimeout=denied;req.send();
@@ -125,7 +130,7 @@
   }
   function pickRepoFile(entry){
     var addr='./playlists/'+encodeURIComponent(entry.name)+'?v='+encodeURIComponent(entry.sha||String(Date.now()));
-    if(!/\.aerial$/i.test(entry.name))return loadLink(new URL(addr,location.href).href,false);
+    if(!/\.aerial$/i.test(entry.name))return loadLink(new URL(addr,location.href).href,false,true);
     if(!window.AerialLock||!AerialLock.available())return note('This browser cannot unlock encrypted files. Try Enter a link or open the original file directly on the TV.');
     note('Opening encrypted playlist…',true);
     fetchPublic(addr,14*1024*1024,function(data){
@@ -142,30 +147,40 @@
     b.appendChild(label);b.onclick=function(){pickRepoFile(entry);};
     $('listChoices').appendChild(b);
   }
-  function repoMenu(){
+  var recentFiles=null,updated=0;
+  function repoMenu(force){
     clearLock();
     var choices=$('listChoices'),status=$('repoStatus');
     choices.textContent='';status.textContent='Looking for playlists…';
+    show($('uploadHelp'),false);
     page('repoLists');
-    function fallback(){
-      status.textContent='GitHub could not list the folder. Try the default filename below or refresh later.';
-      listButton({name:'channels.aerial'});
-      if(document.activeElement===$('repoRefresh'))focus(choices.firstChild);
+    function render(entries,offline){
+      choices.textContent='';
+      entries.forEach(listButton);
+      choices.scrollTop=0;
+      show($('uploadHelp'),!entries.length);
+      if(offline)status.textContent=entries.length?'Showing the last list of files. Select Refresh to try GitHub again.':'Could not reach the GitHub folder. Try Refresh in a moment.';
+      else status.textContent=entries.length?'Choose a playlist, then select a channel to watch.':'Upload public M3U or M3U8 files from your computer. They’ll appear here after GitHub publishes them.';
+      if(choices.firstChild && document.activeElement===$('repoRefresh'))focus(choices.firstChild);
     }
+    // Keep switching between lists quick. Refresh always requests the current directory.
+    if(!force && recentFiles && Date.now()-updated<45000)return render(recentFiles,false);
+    function fallback(){render(recentFiles||[],true);}
     fetchPublic(repoAPI,3*1024*1024,function(raw){
       var entries;
       try{entries=JSON.parse(raw);}catch(e){return fallback();}
       if(!Array.isArray(entries))return fallback();
-      entries.filter(function(item){
+      recentFiles=entries.filter(function(item){
         return item&&item.type==='file'&&typeof item.name==='string'&&
           /^[^\/\\\u0000-\u001f\u007f]+\.(?:aerial|m3u8?)$/i.test(item.name);
-      }).forEach(listButton);
-      status.textContent=choices.firstChild?'Select a playlist to open it on this TV.':'No playlists yet. After uploading, wait a few minutes and choose Refresh.';
-      if(choices.firstChild&&document.activeElement===$('repoRefresh'))focus(choices.firstChild);
+      }).map(function(item){return {name:item.name,sha:item.sha};});
+      updated=Date.now();
+      render(recentFiles,false);
     },fallback);
   }
-  $('githubBtn').onclick=$('repoRefresh').onclick=$('backToLists').onclick=repoMenu;
-  $('protectBtn').onclick=function(){location.href='./protect.html';};
+  $('githubBtn').onclick=$('backToLists').onclick=function(){repoMenu();};
+  $('repoRefresh').onclick=function(){repoMenu(true);};
+  $('moreOptions').onclick=menu;
   $('unlockList').onclick=function(){
     if(unlocking||!lockedData)return;
     var epoch=generation,pass=$('lockPass').value;
@@ -226,8 +241,8 @@
     var k=e.keyCode||e.which, field=document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if(field&&document.activeElement.tagName==='TEXTAREA'&&k===13)return;
     if(field&&(k===8||k===37||k===39))return;
-    if((k===27||k===8||k===10009||k===461||e.key==='GoBack')&&screen!=='welcome'){
-      e.preventDefault();if(screen==='repoUnlock')repoMenu();else menu();return;
+    if((k===27||k===8||k===10009||k===461||e.key==='GoBack')&&screen!=='repoLists'){
+      e.preventDefault();if(screen==='repoUnlock'||screen==='welcome')repoMenu();else menu();return;
     }
     var items=controls(),pos=items.indexOf(document.activeElement);
     if(k>=37&&k<=40){
@@ -249,6 +264,5 @@
     if(cache && Array.isArray(cache.channels) && cache.channels.length &&
       cache.channels.every(function(c){return c && /^https:\/\//i.test(c.src)&&typeof c.name==='string';})) saved=cache;
   }catch(e){}
-  if(saved)play(saved.channels);
-  else menu();
+  repoMenu();
 }());

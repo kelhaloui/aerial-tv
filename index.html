@@ -5,13 +5,13 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091720">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self' https: blob:; media-src 'self' https: blob:; img-src 'self' data:; worker-src 'self' blob:; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>Aerial TV</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css">
-<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css">
+<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css?v=2">
 </head><body>
 <div id="home">
  <div class="shell">
    <div class="logoBar"><div class="brand"><img src="./mark.svg" alt="">Aerial</div><div id="deviceLabel">TV PLAYER</div></div>
-   <div class="slide" id="welcome">
-     <h1 id="headline">Add a playlist</h1>
+   <div class="slide" id="welcome" hidden>
+     <h1 id="headline">More options</h1>
      <p id="blurb">Open an M3U file or enter a playlist link. Your TV plays HTTPS streams directly.</p>
      <div class="stack">
        <button id="resumeList" class="choice" data-icon="play" hidden>Watch channels</button>
@@ -23,16 +23,17 @@
      <div class="inline"><button id="test" class="minor" data-icon="play">Test playback</button><button id="pasteBtn" class="minor" data-icon="group">Paste M3U text</button></div>
      <p class="fine privacy">Play directly on this TV. No PC needs to stay on.</p>
    </div>
-   <div class="slide" id="repoLists" hidden>
+   <div class="slide" id="repoLists">
      <h1>GitHub playlists</h1>
      <p id="repoStatus" role="status"></p>
      <div id="listChoices" class="stack"></div>
-     <div class="inline">
+     <div class="inline repoActions">
        <button class="minor" id="repoRefresh" data-icon="rotate">Refresh</button>
-       <button class="minor homeBtn" data-icon="back">Back</button>
+       <button class="minor" id="moreOptions" data-icon="group">More options</button>
      </div>
-     <p class="fine">To add a private list, open <strong>kelhaloui.github.io/aerial-tv/protect.html</strong> on a computer. Only upload the encrypted .aerial file to GitHub.</p>
-     <button class="choice" id="protectBtn" data-icon="upload">Protect a playlist on this device</button>
+     <a class="choice" id="uploadPublic" data-icon="upload" href="https://github.com/kelhaloui/aerial-tv/upload/main/playlists" rel="noopener noreferrer" target="_blank">Upload to GitHub</a>
+     <p class="fine" id="uploadHelp" hidden>Choose your files, click <strong>Commit changes</strong>, then wait a few minutes and select <strong>Refresh</strong> here.</p>
+     <p class="fine" id="publicNote">This folder is public. Only share lists with public HTTPS links.</p>
    </div>
    <div class="slide" id="repoUnlock" hidden>
      <h1>Unlock playlist</h1>
@@ -143,5 +144,5 @@
 <script src="./common.js"></script><script src="./library.js"></script>
 <script src="./hls.min.js"></script>
 <script src="./mpegts.js"></script><script src="./player.js"></script>
-<script src="./guide.js"></script><script src="./lock.js"></script><script src="./app.js"></script>
+<script src="./guide.js"></script><script src="./lock.js"></script><script src="./app.js?v=2"></script>
 </body></html>
