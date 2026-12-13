@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#091720">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Protect a playlist · Aerial TV</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./common.css">
+  <link rel="stylesheet" href="./protect.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img alt="" src="./mark.svg">Aerial</div>
+      <a href="./" class="back" data-icon="back">Back to player</a>
+    </header>
+    <main>
+      <section aria-labelledby="title">
+        <h1 id="title">Protect a playlist</h1>
+        <p class="intro">Create an encrypted copy for your TV. Your playlist and password stay in this browser while you work.</p>
+        <div id="editor">
+          <input hidden type="file" id="playlist" accept=".m3u,.m3u8">
+          <button class="pick" id="chooseFile" type="button" aria-describedby="fileInfo">
+            <span class="fileGlyph" data-icon="file"></span>
+            <span class="fileCopy"><strong id="fileLabel">Choose a playlist</strong>
+              <span id="fileInfo">M3U or M3U8 · Up to 10 MiB · HTTPS channels</span>
+            </span>
+            <span class="change" id="change" hidden>Change</span>
+          </button>
+          <div class="labelRow">
+            <label for="password">Password</label>
+            <label class="reveal"><input id="reveal" type="checkbox">Show both</label>
+          </div>
+          <input id="password" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="12" aria-describedby="hint" placeholder="At least 12 characters">
+          <label for="confirmation">Confirm password</label>
+          <input id="confirmation" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="12" placeholder="Repeat your password">
+          <p id="hint" class="fine">Use a strong, unique password. Save it separately in a password manager. Aerial cannot recover it.</p>
+          <button type="button" id="encrypt" class="primary" disabled>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+            <span id="actionLabel">Encrypt playlist</span>
+          </button>
+        </div>
+        <div id="result" hidden>
+          <h2 tabindex="-1" id="ready" data-icon="check">Encrypted copy ready</h2>
+          <p id="summary"></p>
+          <label for="filename">Public filename</label>
+          <div class="name"><input id="filename" type="text" maxlength="48" value="channels" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="nameHint"><span>.aerial</span></div>
+          <p id="nameHint" class="fine">For multiple playlists, give each a different name. Use letters, digits, hyphens or underscores. Keep private details out of filenames.</p>
+          <a class="primary" id="download" download="channels.aerial">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Download encrypted file
+          </a>
+          <button id="reset" type="button" data-icon="rotate">Protect another playlist</button>
+        </div>
+        <p id="feedback" role="status" aria-live="polite" hidden></p>
+        <noscript>Enable JavaScript to encrypt your playlist on this device.</noscript>
+      </section>
+      <aside aria-labelledby="steps">
+        <h2 id="steps" data-icon="tv">Watch on your TV</h2>
+        <ol>
+          <li><h3>Download the encrypted file</h3><p>Save the <strong>.aerial</strong> file on this device. Keep your original playlist private.</p></li>
+          <li><h3>Upload to GitHub</h3>
+            <p>Sign in to <a id="upload" href="https://github.com/kelhaloui/aerial-tv/upload/main/playlists" rel="noopener noreferrer" target="_blank">open the playlists folder<span data-icon="external"></span></a>. Select only your <strong>.aerial</strong> file, click <strong>Commit changes</strong> and wait a few minutes.</p>
+          </li>
+          <li><h3>Unlock in Aerial</h3><p>On the TV, open <strong>GitHub playlists</strong>, choose the file and enter your password.</p></li>
+        </ol>
+        <p class="warning"><span data-icon="info"></span><span><strong>Never upload the original M3U or M3U8.</strong> It may contain login details. Anyone can download files from the public repository.</span></p>
+      </aside>
+    </main>
+  </div>
+  <script src="./common.js"></script>
+  <script src="./library.js"></script>
+  <script src="./lock.js"></script>
+  <script src="./protect.js"></script>
+</body>
+</html>

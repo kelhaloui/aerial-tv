@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091720">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self' https: blob:; media-src 'self' https: blob:; img-src 'self' data:; worker-src 'self' blob:; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>Aerial TV</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css">
+<link rel="stylesheet" href="./tv.css"><link rel="stylesheet" href="./library.css">
+</head><body>
+<div id="home">
+ <div class="shell">
+   <div class="logoBar"><div class="brand"><img src="./mark.svg" alt="">Aerial</div><div id="deviceLabel">TV PLAYER</div></div>
+   <div class="slide" id="welcome">
+     <h1 id="headline">Add a playlist</h1>
+     <p id="blurb">Open an M3U file or enter a playlist link. Your TV plays HTTPS streams directly.</p>
+     <div class="stack">
+       <button id="resumeList" class="choice" data-icon="play" hidden>Watch channels</button>
+       <button id="githubBtn" class="choice" data-icon="group">GitHub playlists</button>
+       <button id="enterUrl" class="choice" data-icon="link">Enter a link</button>
+       <button id="choose" class="choice" data-icon="file">Choose M3U or M3U8 file</button>
+       <button id="removeList" class="choice small" hidden>Remove saved playlist</button>
+     </div>
+     <div class="inline"><button id="test" class="minor" data-icon="play">Test playback</button><button id="pasteBtn" class="minor" data-icon="group">Paste M3U text</button></div>
+     <p class="fine privacy">Play directly on this TV. No PC needs to stay on.</p>
+   </div>
+   <div class="slide" id="repoLists" hidden>
+     <h1>GitHub playlists</h1>
+     <p id="repoStatus" role="status"></p>
+     <div id="listChoices" class="stack"></div>
+     <div class="inline">
+       <button class="minor" id="repoRefresh" data-icon="rotate">Refresh</button>
+       <button class="minor homeBtn" data-icon="back">Back</button>
+     </div>
+     <p class="fine">To add a private list, open <strong>kelhaloui.github.io/aerial-tv/protect.html</strong> on a computer. Only upload the encrypted .aerial file to GitHub.</p>
+     <button class="choice" id="protectBtn" data-icon="upload">Protect a playlist on this device</button>
+   </div>
+   <div class="slide" id="repoUnlock" hidden>
+     <h1>Unlock playlist</h1>
+     <p id="lockName"></p>
+     <label for="lockPass">Playlist password</label>
+     <input type="password" id="lockPass" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Enter your password">
+     <button class="choice" id="unlockList" data-icon="play">Unlock and watch</button>
+     <button id="backToLists" class="minor" data-icon="back">Back</button>
+     <p class="fine">Aerial unlocks the file here. It won’t save the password or decrypted playlist. Enter the password each time you open the file.</p>
+   </div>
+   <div class="slide" id="inputLink" hidden>
+     <h1>Enter a link</h1>
+     <p>Use a public HTTPS playlist link. If your provider blocks browser downloads, open the file or paste the playlist text.</p>
+     <label for="playlistLink">Playlist or stream URL</label>
+     <input id="playlistLink" type="password" placeholder="https://" autocomplete="off" spellcheck="false">
+     <div class="stack">
+       <button id="addUrl" class="choice" data-icon="group">Load playlist</button>
+       <button id="addStream" class="choice" data-icon="play">Play a single stream</button>
+     </div>
+     <button class="minor homeBtn">Back</button>
+   </div>
+   <div class="slide" id="saveList" hidden>
+     <h1 id="summaryTitle">Playlist ready</h1>
+     <p id="summaryText"></p>
+     <div class="stack">
+       <button id="storeList" class="choice" data-icon="tv">Save on this device and watch</button>
+       <button id="onceList" class="choice" data-icon="play">Watch without saving</button>
+     </div>
+     <p class="fine">Saved links can be read by other users of this browser and pages on this domain. Clear them from Playlists.</p>
+     <button class="minor homeBtn">Cancel</button>
+   </div>
+   <div class="slide" id="removeConfirm" hidden>
+     <h1>Remove playlist?</h1>
+     <p>This clears the saved channels and favourites from this browser. Your original file will stay where it is.</p>
+     <button class="choice homeBtn">Cancel</button>
+     <button id="confirmRemoval" class="choice">Remove playlist</button>
+   </div>
+   <div class="slide" id="paste" hidden>
+    <h1>Paste a playlist</h1>
+    <p>Paste M3U text or one HTTPS channel address per line. The list stays in this browser.</p>
+    <textarea id="lines" aria-label="Playlist text" spellcheck="false" autocomplete="off" placeholder="#EXTM3U"></textarea>
+    <button id="readLines" class="choice" data-icon="group">Read channels</button>
+    <button class="minor homeBtn">Back</button>
+   </div>
+   <div id="feedback" role="status" hidden></div>
+   <input hidden type="file" id="picker" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl">
+   <noscript>Enable JavaScript in the TV browser to open Aerial.</noscript>
+ </div>
+</div>
+<div id="guide" hidden>
+  <header>
+    <div class="brand"><img alt="" src="./mark.svg">Aerial</div>
+    <span id="mode">Live TV</span>
+    <div class="grow"></div>
+    <button id="manage" data-icon="group">Playlists</button>
+    <span id="clock"></span>
+  </header>
+  <main>
+    <section class="rail">
+      <div class="heading"><h2>Library</h2></div>
+      <div id="groups"></div>
+    </section>
+    <section class="middle">
+      <div class="heading"><button id="searchBtn" data-icon="search"><span id="searchTitle">Search channels</span></button></div>
+      <div id="channels"></div>
+      <div class="pager"><button id="prev" aria-label="Previous page">⌃</button><span id="counter"></span><button id="next" aria-label="Next page">⌄</button></div>
+    </section>
+    <section id="detail">
+      <div id="screen">
+        <video id="video" playsinline webkit-playsinline preload="none"></video>
+        <div id="poster"><span data-icon="play"></span></div>
+        <div id="message" role="status" hidden></div>
+        <div id="hud" hidden>
+          <button id="leave" data-icon="back">Channels</button>
+          <div class="hudBar">
+            <div class="grow"><div id="hudGroup"></div><div id="hudName"></div></div>
+            <button id="hudFav" aria-label="Favourite"></button>
+            <button id="hudSound" aria-label="Mute or unmute"></button>
+            <button id="hudPlay" aria-label="Play or pause"></button>
+          </div>
+        </div>
+      </div>
+      <div class="meta">
+        <div id="category"></div><h1 id="name"></h1><p id="explain"></p>
+        <div id="actions">
+          <button id="watch" class="primary" data-icon="play">Watch</button>
+          <button id="fav" class="outline" aria-label="Toggle favourite" title="Toggle favourite" data-icon="star"></button>
+          <button id="sound" class="outline" aria-label="Mute or unmute" title="Mute or unmute" data-icon="sound"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span><b>↑ ↓</b> Browse</span><span><b>← →</b> Move</span><span><b>OK</b> Select</span><span><b>0–9</b> Channel</span>
+    <span class="grow"></span><span id="countLabel"></span>
+  </footer>
+</div>
+<div id="search" hidden>
+  <div class="searchBox">
+    <h2>Search channels</h2>
+    <input id="term" maxlength="80" autocomplete="off" placeholder="Type a channel name" aria-label="Channel name">
+    <div id="letters"></div>
+    <div class="searchHint">Use the arrow keys and OK. Press Back to cancel.</div>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script src="./common.js"></script><script src="./library.js"></script>
+<script src="./hls.min.js"></script>
+<script src="./mpegts.js"></script><script src="./player.js"></script>
+<script src="./guide.js"></script><script src="./lock.js"></script><script src="./app.js"></script>
+</body></html>

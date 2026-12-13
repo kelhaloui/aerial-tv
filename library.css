@@ -1,0 +1,71 @@
+#home{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#07111f 0%,#091726f7 28%,#0b192ab8 45%,#08172200 72%),linear-gradient(0deg,#08111a99,transparent 50%),url('./vista.png') 30% 50%/cover no-repeat;overflow:auto;display:flex;align-items:flex-start}
+#home:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07132030,transparent)}
+.shell{margin:auto 0;padding:4.5vh 0 4.5vh 6.6vw;width:48vw;position:relative}
+.logoBar,.inline,.choice,#manage{display:flex;align-items:center}
+#manage{padding:.55vw 1vw;border-radius:.65vw}
+.logoBar{margin-bottom:5.2vh}
+#deviceLabel{color:#b6d0df;font-size:1.03vw;letter-spacing:.17em;margin-left:1.5vw;padding:.2em 0 .2em 1.4vw;border-left:1px solid #ffffff4a;font-weight:650}
+#home h1{letter-spacing:-.047em;font-size:4.1vw;line-height:1.1;margin-bottom:1.65vh}
+#home p{font-size:1.48vw;line-height:1.52;color:#d4e1ec;margin-bottom:3.6vh}
+#home strong{font-weight:600;color:white}
+#home button,#home input{font-size:1.46vw}
+#home button{cursor:pointer}
+.choice{width:100%;text-align:left;background:#172637ed;color:#ebf2ff;border:1px solid #405268;min-height:4.48vw;line-height:1.25;border-radius:.96vw;padding:.8em 1.18em;font-weight:550;margin:0 0 1.27vh}
+.choice:hover,.choice:focus,.minor:focus,.minor:hover,#home input:focus{outline:2px solid #8aefcc;outline-offset:2px}
+#home .choice:focus,#home .choice.send{color:#052521;background:#81f1c7;border-color:#81f1c7}
+#home .choice.send:focus{outline-color:white}
+#home .choice:disabled{opacity:.65}
+.choice .icon,.minor .icon{flex-shrink:0;margin-right:.82em}
+.choice span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#home .minor,#home .small{font-size:1.26vw}
+#home .small{min-height:0;padding:.55vw 1.65vw;color:#fec6ae;background:transparent;border:0}
+.minor{padding:.5em .65em .55em;border-radius:.5em;display:inline-flex;align-items:center;justify-content:center;font-weight:550;color:#cfdee8;margin-top:1.45vh}
+.minor.selected{background:#27514e;color:#85f8d2}
+.inline .minor+.minor{margin-left:1em}
+#home label{display:block;font-size:1.3vw;color:#cedde8;margin-bottom:.65em}
+#home textarea,#home input{border-radius:.7em;border:1px solid #54768e;color:#fff;width:100%;background:#0a1422;padding:.9em 1em;margin-bottom:1.25em}
+#home .fine{font-size:1.16vw;color:#c0d0df;margin:1.65vh 0}
+#feedback{padding:.68em 1em;background:#2e2730;color:#ffceba;border-radius:.65em;line-height:1.43;font-size:1.23vw;margin:1.3vh 0 0}
+#feedback.wait{background:#152e37;color:#94efd2}
+@media (min-aspect-ratio:19/10){
+.shell{padding-top:3vh;padding-bottom:3vh}.logoBar{margin-bottom:3vh}
+#home h1{font-size:3.3vw}#home button{font-size:1.3vw}.choice{min-height:3vw;padding:.68em 1em}
+#home p{font-size:1.28vw;margin-bottom:2vh}
+}
+@media (max-width:900px), (max-aspect-ratio: 6/5){
+#home{background:linear-gradient(90deg,#081523f2,#091a2bb3),url('./vista.png') center/cover}
+.shell{width:90%;max-width:520px;padding:30px 0;margin:auto}
+.logoBar{margin-bottom:30px}.logoBar .brand{font-size:29px}#deviceLabel{font-size:12px;margin-left:17px;padding-left:17px}
+#home h1{font-size:38px}#home p,#home button,#home input{font-size:17px}
+#home .minor,#home .small,#home label,#home .fine,#expiry,#feedback{font-size:15px}
+#home p{margin-bottom:22px}.choice{min-height:55px;margin-bottom:10px;padding:15px;border-radius:12px}
+.inline{flex-wrap:wrap}.inline .minor+.minor{margin-left:5px}
+.minor{margin-top:15px;padding:8px 6px}.minor .icon{margin-right:6px}
+
+}
+@media (max-width:600px) and (orientation:portrait){
+#guide{padding:0 5vw;overflow-y:auto}
+#guide header{height:70px}
+#guide .brand{font-size:23px}
+#clock{display:none}
+#mode,#manage,footer{font-size:14px}
+#manage{padding:7px}
+main{flex-wrap:wrap;height:auto;padding:14px 0}
+.rail{width:36%}.middle{width:64%;padding-right:0}
+#detail{width:100%;padding:10px 0 0}
+.heading,.item,#searchBtn{font-size:15px;height:41px;min-height:0;border-radius:7px}
+.heading h2,#search h2,#name{font-size:21px}.item .num,.item em{font-size:12px}
+.item .num{min-width:2.2em}.item .icon{display:none}
+.pager,#category,#explain,.empty,#actions button,#hud button,#hudGroup,.searchHint{font-size:14px}
+footer{display:none}#actions button{min-height:44px;padding:8px}
+#hudName{font-size:18px}#hud button{padding:10px}#message,.full #message{font-size:16px}
+.searchBox{width:94%;padding:14px}#term{font-size:18px;padding:10px}#letters button{font-size:16px;height:38px}
+}
+
+#home textarea{resize:none;height:22vh;font:1.05em/1.4 monospace}#home textarea:focus{outline:2px solid #83f0cf}#home .privacy{margin-top:4vh;color:#bdd0d7}#home .minor{font-size:max(15px,1.26vw)}
+@media(max-width:900px){#home textarea{font-size:17px}#home .inline button{font-size:15px}}
+#listChoices{max-height:31vh;overflow-y:auto;padding:5px;margin:-5px}
+#listChoices:empty{display:none}
+#home #lockName,#home #repoLists strong{overflow-wrap:anywhere;word-break:break-word}
+#home #repoStatus{margin-bottom:2.25vh}
+#home #repoLists .fine{margin:2vh 0}

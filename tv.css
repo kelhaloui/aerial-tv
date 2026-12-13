@@ -1,0 +1,90 @@
+html,body{overflow:hidden;width:100%;height:100%;font-size:1.55vw;background:#090f18;color:#f1f5fa}
+body{background:radial-gradient(ellipse at 70% 0,#122333 0,transparent 68%),#090f18}
+button{text-align:inherit;outline:none}
+button:focus-visible{outline:0}
+.brand{font-size:2.45vw}
+.grow{flex:1;min-width:0}
+#startup,#pair,#guide,#search{position:absolute;inset:0;top:0;left:0;right:0;bottom:0}
+#startup{display:flex;align-items:center;justify-content:center;flex-direction:column}
+#starting{margin-top:1em;color:#cedce9}
+#guide{padding:0 4vw}
+header,footer,main,.heading,.pager,.item,#actions,.hudBar{display:flex;align-items:center}
+header{height:14.5vh;border-bottom:1px solid #ffffff1a}
+#mode,#manage,#clock{font-size:1.45vw}
+#mode{border-left:1px solid #364152;margin-left:1.65vw;padding-left:1.65vw;font-weight:550;color:#bdcddd}
+#manage{color:#a8bbce;margin-right:2.5vw;font-size:1.32vw}
+#manage .icon,#leave .icon{margin-right:.6em}
+#manage:hover{color:#78efc6}
+#clock{font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+main{height:75.5vh;align-items:stretch;padding:4.3vh 0 3.3vh}
+.rail{width:19.4%;padding-right:1.5vw;border-right:1px solid #ffffff1a}
+.middle{width:34.6%;padding:0 2vw}
+#detail{width:46%;padding-left:1vw}
+.heading{height:6.3vh;margin-bottom:1.8vh}
+h2{font-size:1.9vw}
+#searchBtn,.item{display:flex;align-items:center;min-width:0;width:100%;padding:0 1.1vw;height:6.3vh;line-height:1.2;border-radius:.8vw;font-size:1.42vw}
+#searchBtn{background:#192636;border:1px solid #2c3b4d;color:#b6c6d6}
+#searchBtn .icon,.item .icon{margin-right:.72em;font-size:.92em}
+#searchTitle,.item span,#category,#name,#hudGroup,#hudName{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+.item{margin-bottom:.65vh;color:#d2deec}
+.item span{flex:1}
+.item em{font-size:1.15vw;font-weight:450;font-style:normal;color:#90a5b9;margin-left:.5vw}
+.item.selected{background:#1b3341;color:#85f1cd}
+.item:hover,#searchBtn:hover,#actions button:hover,#keypad button:hover,#letters button:hover{box-shadow:inset 0 0 0 2px #a3efd8}
+.item .num{font:500 1.23vw/1.2 Consolas,monospace;color:#99aebe;min-width:2.85em;margin-right:.6vw}
+.item .star{color:#f6cf80;flex:none;padding-left:.6em}
+.item .star .icon{margin:0;fill:currentColor}
+.active{color:#06241d!important;background:#78efc6!important;box-shadow:0 .15vw .9vw #62e4b620!important;border-color:#78efc6!important;font-weight:600}
+.active em,.active .num,.active .star{color:#174334}
+#groups .item{padding:0 .8vw}
+#groups .item:nth-child(2){margin-bottom:2.3vh}
+.empty{color:#a8bbcc;line-height:1.45;margin:1em 0;font-size:1.45vw}
+.pager{justify-content:center;color:#9fb2c4;font-size:1.2vw;margin-top:.6vh;height:3.6vh}
+.pager button{padding:0 .7em;font-size:1.25em;line-height:1}
+.pager button:hover{color:#7aefc8}
+#counter{text-align:center;min-width:7vw}
+#screen{border-radius:1.3vw;overflow:hidden;position:relative;background:#030609;height:0;padding-top:56.25%;box-shadow:0 1vw 3vw #0003;cursor:pointer}
+video,#poster,#hud,#message{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%}
+video{background:#000;object-fit:contain}
+#poster{background:linear-gradient(#10223814,#06102166),url('./vista.png') center/cover;display:flex;align-items:center;justify-content:center}
+#poster span{width:5vw;height:5vw;border-radius:50%;background:#06111ba6;border:1px solid #ffffff7a;display:flex;align-items:center;justify-content:center}
+#poster .icon{font-size:1.65vw;fill:currentColor;margin-left:.25vw}
+#category,#hudGroup{font-size:1.28vw;font-weight:550;line-height:1.25;color:#77e6c3;margin-top:2.55vh}
+#name,#hudName{font-size:2.5vw;line-height:1.35;margin:.28vh 0 .5vh;font-weight:650;letter-spacing:-.035em}
+#explain{color:#adbfd3;line-height:1.4;font-size:1.32vw}
+#actions{margin-top:2.2vh}
+#actions button{height:5.9vh;min-width:5.9vh;padding:0;border-radius:.8vw;font-size:1.4vw;margin-right:.95vw}
+#actions .primary{padding:0 1.5vw}
+#actions .outline .icon{margin:0}
+#actions .active{outline:.2vw solid white;outline-offset:.32vw}
+.liked .icon{fill:currentColor;color:#ffda83}
+.liked.active .icon{color:#14261f}
+footer{height:10vh;border-top:1px solid #ffffff1a;color:#a6b9ca;font-size:1.22vw}
+footer b{display:inline-block;padding:.17em .48em .26em;border-radius:.4em;background:#1e2b3a;color:#e9f3ff;font-size:.95em;line-height:1.2;margin-right:.22em}
+footer span:not(:last-child){margin-right:2.1vw}
+#screen.full{position:fixed;left:0;right:0;top:0;bottom:0;width:100vw;height:100vh;z-index:7;padding:0;border-radius:0;background:#000}
+#message{display:flex;justify-content:center;align-items:center;text-align:center;padding:0 12%;background:#0008;color:white;line-height:1.5;font-size:1.55vw}
+.full #message{font-size:2.2vw}
+#hud{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:4vh 4vw;background:linear-gradient(#050e1bc9,transparent 25%,transparent 66%,#040d1af0);pointer-events:none}
+#hud button{pointer-events:auto;border-radius:.8vw;padding:.8vw 1.1vw;background:#101e2cce;border:1px solid #ffffff52;line-height:1.1;font-size:1.6vw}
+#hud button:hover{background:#395160}
+.hudBar{width:100%;align-items:center}
+.hudBar button{margin-left:1vw}
+#hudGroup{margin:0 0 .45vh}
+#search{background:#060d19dc;z-index:8;display:flex;align-items:center;justify-content:center}
+.searchBox{width:57vw;background:#111e2e;border:1px solid #374858;border-radius:1.6vw;padding:2.2vw}
+#term{border:1px solid #476279;background:#09131f;margin:1.3vw 0;width:100%;font-size:1.8vw;border-radius:.7vw;padding:.85vw 1.3vw}
+#letters button{width:10.25%;height:3.55vw;font-size:1.5vw}
+#letters button.wide{width:24%}
+.searchHint{font-size:1.3vw;color:#b7cad9;margin-top:.65vw}
+#toast{position:fixed;bottom:9vh;left:50%;transform:translateX(-50%);z-index:12;padding:1vw 2vw;border-radius:1vw;color:white;background:#203647;box-shadow:0 .4em 1em #0005;font-size:1.6vw;text-align:center}
+@media(max-aspect-ratio: 4/3){
+  #detail{padding-top:5vh}.item,.heading,#searchBtn{font-size:1.7vw}
+  #explain,.pager,footer{font-size:1.5vw}.entry{width:36vw}
+}
+@media(min-aspect-ratio: 19/10){
+  #detail{width:40%;margin-left:3vw}#guide{padding:0 5vw}
+  #name{font-size:2.1vw}#category{margin-top:1.5vh}#actions{margin-top:1.4vh}
+  #explain{font-size:1.2vw}.entry{padding:1.5vw}#keypad button{height:3.6vw}
+}
+
