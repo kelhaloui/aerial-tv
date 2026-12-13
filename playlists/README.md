@@ -1,9 +1,11 @@
-# Aerial playlists
+# Public playlists
 
-This folder and its Git history are public. Keep the original playlist, private links and passwords off GitHub.
+[Upload M3U or M3U8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) · [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/)
 
-1. On a computer, [protect an M3U or M3U8](https://kelhaloui.github.io/aerial-tv/protect.html). Use a long, unique password and keep it safe. Aerial cannot recover it.
-2. [Upload the downloaded .aerial file](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) and choose **Commit changes** on main. Use a different neutral filename for each list. Filenames are public.
-3. Wait a few minutes for GitHub Pages. On your TV, open [Aerial](https://kelhaloui.github.io/aerial-tv/), select **GitHub playlists**, choose the file and unlock it.
+1. Choose one or more public playlists and click **Commit changes** on main.
+2. Wait a few minutes. Open Aerial on your TV or select **Refresh**.
+3. Select a playlist, choose a channel and press OK.
 
-Only put unencrypted .m3u or .m3u8 files here if you have permission to publish every link and intend to share the entire list with everyone.
+Keep files directly in this folder. Use lists with public HTTPS channel links. No playlist password is needed.
+
+This folder and its Git history are public. Share only files you have permission to publish. Keep passwords, tokens and private subscription links out of GitHub.
