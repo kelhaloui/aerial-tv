@@ -1,6 +1,6 @@
 # Public playlists
 
-[Upload M3U or M3U8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) · [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/)
+[Upload M3A, M3U or M3U8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) · [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/)
 
 1. Choose one or more public playlists and click **Commit changes** on main.
 2. Wait a few minutes. Open Aerial on your TV or select **Refresh**.

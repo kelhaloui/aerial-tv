@@ -24,11 +24,11 @@
         <h1 id="title">Protect a playlist</h1>
         <p class="intro">Create an encrypted copy for your TV. Your playlist and password stay in this browser while you work.</p>
         <div id="editor">
-          <input hidden type="file" id="playlist" accept=".m3u,.m3u8">
+          <input hidden type="file" id="playlist" accept=".m3a,.m3u,.m3u8">
           <button class="pick" id="chooseFile" type="button" aria-describedby="fileInfo">
             <span class="fileGlyph" data-icon="file"></span>
             <span class="fileCopy"><strong id="fileLabel">Choose a playlist</strong>
-              <span id="fileInfo">M3U or M3U8 · Up to 10 MiB · HTTPS channels</span>
+              <span id="fileInfo">M3A, M3U or M3U8 · Up to 10 MiB · HTTPS channels</span>
             </span>
             <span class="change" id="change" hidden>Change</span>
           </button>
@@ -68,13 +68,13 @@
           </li>
           <li><h3>Unlock in Aerial</h3><p>On the TV, open <strong>GitHub playlists</strong>, choose the file and enter your password.</p></li>
         </ol>
-        <p class="warning"><span data-icon="info"></span><span><strong>Never upload the original M3U or M3U8.</strong> It may contain login details. Anyone can download files from the public repository.</span></p>
+        <p class="warning"><span data-icon="info"></span><span><strong>Never upload the original M3A, M3U or M3U8.</strong> It may contain login details. Anyone can download files from the public repository.</span></p>
       </aside>
     </main>
   </div>
   <script src="./common.js"></script>
-  <script src="./library.js"></script>
+  <script src="./library.js?v=7"></script>
   <script src="./lock.js"></script>
-  <script src="./protect.js"></script>
+  <script src="./protect.js?v=7"></script>
 </body>
 </html>

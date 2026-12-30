@@ -57,8 +57,15 @@
 
     function failed(run, network) {
       if (active !== run) return;
-      var alternate = run.mode === 'native' && channel.type === 'hls' && supports(root.Hls)
-        ? 'hls' : run.mode === 'ts' && nativeSupport('video/mp2t') ? 'native' : '';
+      var alternate = '';
+      if (channel.type === 'hls') {
+        if (run.mode === 'native' && supports(root.Hls)) alternate = 'hls';
+        // Some TV browsers can open the original URL even when MSE fails or
+        // JavaScript requests are restricted by the broadcaster.
+        if (run.mode === 'hls') alternate = 'native';
+      }
+      if (channel.type === 'dash' && run.mode === 'native') alternate = 'dash';
+      if (run.mode === 'ts' && nativeSupport('video/mp2t')) alternate = 'native';
       release();
       if (channel.paused) return;
       // Give a stream one automatic fallback or reconnect. Only OK resets the budget.
@@ -193,12 +200,13 @@
     function play(url, type) {
       release();
       state = '';
+      if (/\.mpd(?:[?#]|$)/i.test(url)) type = 'dash';
       channel = {url: url, type: type, paused: false, retried: false};
       var mode = 'native';
       if (type === 'hls' && !nativeSupport('application/vnd.apple.mpegurl') &&
           !nativeSupport('application/x-mpegURL') && supports(root.Hls)) mode = 'hls';
       if (type === 'ts' && supports(root.mpegts)) mode = 'ts';
-      if (/\.mpd(?:[?#]|$)/i.test(url)) mode=nativeSupport('application/dash+xml')?'native':'dash';
+      if (type === 'dash') mode=nativeSupport('application/dash+xml')?'native':'dash';
       start(mode, 'Connecting…');
     }
 

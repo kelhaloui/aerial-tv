@@ -10,7 +10,7 @@ On Home, **Yellow** opens **Extra playlists**. Choose **Free-TV**, **TDTChannels
 
 ## How the guides update
 
-Opening a guide requests its current listings directly from [IPTV-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV) and [TDTChannels](https://github.com/LaQuay/TDTChannels). Aerial uses Free-TV’s M3U8 and the [official TDTChannels TV table](https://github.com/LaQuay/TDTChannels/blob/master/TELEVISION.md). The TV reads public links, with no channel proxy or private playlist upload. Browser caches can delay updates. If a source is unavailable, **Partial list** indicates that other feeds still loaded.
+Worldwide, provider and on-demand guide updates request listings directly from [IPTV-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV) and [TDTChannels](https://github.com/LaQuay/TDTChannels). Aerial uses Free-TV’s M3U8 and the [official TDTChannels TV table](https://github.com/LaQuay/TDTChannels/blob/master/TELEVISION.md). The TV reads public links, with no channel proxy or private playlist upload. Browser caches can delay updates. If a source is unavailable, **Partial list** indicates that other feeds still loaded.
 
 The additions use direct HTTPS HLS and DASH streams. Aerial excludes marked on-demand groups, links requiring custom browser headers, recognised adult labels and known adult station IDs in the public catalogue. Live programmes and incomplete labels make this an imperfect filter. Distinct feeds for one broadcaster can appear separately.
 
@@ -28,7 +28,7 @@ Country grouping uses the station’s country attribute, IPTV-org identifier or 
 
 ## Watch IPTV-org
 
-On the TV, open the player and press OK on **All Arabic channels**. The player reads the [Arabic](https://iptv-org.github.io/iptv/languages/ara.m3u), [Standard Arabic](https://iptv-org.github.io/iptv/languages/arb.m3u) and [Egyptian Arabic](https://iptv-org.github.io/iptv/languages/arz.m3u) lists on demand and removes duplicate stream URLs. Choose a channel and press OK to watch.
+On the TV, open the player and press OK on **All Arabic channels**. Aerial opens the [bundled Arabic playlist](./playlists/Arabic-TV.m3a) immediately from the same host. It puts links with a checked stream manifest first. The guide combines the Arabic-language lists, regional Arabic feed metadata, Free-TV, TDTChannels and Aerial highlights. Choose **Extra playlists → Update Arabic listings from the web** to add current entries for this session. Choose **Arabic broadcaster websites** to search by station or country and visit a broadcaster directly. Choose a channel and press OK to watch.
 
 **Browse IPTV-org** includes **Arab world** for the wider region in all languages, a UK shortcut, countries, languages, categories and a worldwide list. Use Up and Down to browse, Left and Right to jump by initial, or search by name. **Playlists** takes you back to your last selection.
 
@@ -36,7 +36,7 @@ Playlist links come from the [IPTV-org directory](https://github.com/iptv-org/ip
 
 ## Add public M3U playlists
 
-1. Sign in to GitHub on your computer. [Choose one or more .m3u or .m3u8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) and click **Commit changes** on the main branch. Put files directly in the playlists folder.
+1. Sign in to GitHub on your computer. [Choose one or more .m3a, .m3u or .m3u8 files](https://github.com/kelhaloui/aerial-tv/upload/main/playlists) and click **Commit changes** on the main branch. Put files directly in the playlists folder.
 2. Allow a few minutes for publishing. Open [Aerial](https://kelhaloui.github.io/aerial-tv/) in the TV browser or select **Refresh** if it is already open.
 3. Choose a filename and press OK. Select a channel and press OK to watch. Use **Playlists** to switch lists. Your computer can be off.
 
@@ -44,7 +44,7 @@ No playlist password, encryption or TV sign-in is needed for public lists. This 
 
 ## Other ways to watch
 
-Select **More options** for the playback test, a saved list, a file on your device, pasted text or an HTTPS link. These options work locally on the device you use. Saving an unencrypted list stores its links in the browser. Other users of this device and pages on the same web origin may be able to read them. Choose **Watch without saving** for sensitive lists.
+Select **More options → Choose a playlist file** to open an M3A, M3U or M3U8 text file. A local channel list needs full HTTPS stream addresses. A hosted list can also use addresses relative to the playlist. **More options** also includes the playback test, a saved list, pasted text or an HTTPS link. These options work locally on the device you use. Saving an unencrypted list stores its links in the browser. Other users of this device and pages on the same web origin may be able to read them. Choose **Watch without saving** for sensitive lists.
 
 Use lists of public HTTPS streams up to 10 MiB and 50,000 channels. Playback depends on the TV’s codecs and web browser. The provider must allow browser requests, including cross-origin requests where needed. There is no server-side proxy, transcoding or DRM bypass. For a single HLS media manifest, use **Enter a link** with its original HTTPS address.
 
@@ -52,7 +52,7 @@ An [optional protection page](https://kelhaloui.github.io/aerial-tv/protect.html
 
 ## Maintaining catalogue metadata
 
-The player uses a compact local index of [IPTV-org station and language metadata](https://github.com/iptv-org/api) alongside the live directory labels. With Node.js 22 or newer, run `node build-tags.cjs` to rebuild `channel-data.json` and `node catalogue.test.cjs` for offline checks. This metadata contains no stream URLs. Playback and guide updates on the TV require no Node installation.
+The player uses a compact local index of [IPTV-org station and language metadata](https://github.com/iptv-org/api) alongside the live directory labels. With Node.js 22 or newer, run `node build-tags.cjs` to rebuild `channel-data.json` and `node catalogue.test.cjs` for offline checks. Run `node build-arabic.cjs` to regenerate the Arabic playlist and broadcaster website directory from the public sources. It reads stream manifests and checks HLS media playlists. Its check does not fetch video segments. The compact station metadata in `channel-data.json` contains no stream URLs. Playback and guide updates on the TV require no Node installation.
 
 ## Components
 

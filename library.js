@@ -7,7 +7,7 @@
   var OPTIONS = /^#(?:EXTVLCOPT|EXTHTTP|EXTHEADER|KODIPROP|EXTUSERAGENT|EXTREFERRER|EXT-X-USER-AGENT)\b/i;
   var SECURE = 'This TV page needs HTTPS streams. Ask your provider for a playlist with HTTPS channel addresses.';
   var TOO_LARGE = 'The playlist is too large. Choose a file up to 10 MiB.';
-  var BAD_FILE = 'Choose an M3U or M3U8 text playlist.';
+  var BAD_FILE = 'Choose a text playlist in M3A, M3U or M3U8 format.';
 
   function decode(input) {
     if (!input || typeof input.byteLength !== 'number') throw new Error(BAD_FILE);
@@ -73,7 +73,7 @@
     if (!line || /[\s\\|\x00-\x1f\x7f]/.test(line)) return null;
     var absolute = /^https?:\/\/[^/?#@]/i.test(line);
     if (!absolute && (!base || /^[a-z][a-z0-9+.-]*:/i.test(line) ||
-        (!segment && !/^(?:\/|\.\.?\/)|\.(?:m3u8?|mp4|m4v|mov|ts|webm)(?:[?#]|$)/i.test(line)))) return null;
+        (!segment && !/^(?:\/|\.\.?\/)|\.(?:m3a|m3u8?|mpd|mp4|m4v|mov|ts|webm)(?:[?#]|$)/i.test(line)))) return null;
     var url;
     try { url = absolute ? new URL(line) : new URL(line, base); }
     catch (invalid) { return null; }
@@ -106,7 +106,7 @@
   }
 
   function metadata(line) {
-    var name = '', group = '', countryCode = '', country = '', station = '', match, value, key;
+    var name = '', group = '', countryCode = '', country = '', station = '', feed = '', checked = false, headers = false, match, value, key;
     var fields = /(?:^|\s)([\w.-]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^\s,'"]+))|,/g;
     while ((match = fields.exec(line))) {
       if (match[0] === ',') {
@@ -118,14 +118,17 @@
       if (key === 'tvg-name') name = label(value);
       if (key === 'group-title') group = label(value);
       if (key === 'tvg-country' && /^[a-z]{2}$/i.test(value)) country = value.toLowerCase();
+      if (key === 'aerial-check' && value === 'manifest') checked = true;
+      if (/^http-(?:user-agent|referrer|referer|origin|cookie|header)$/.test(key) && value) headers = true;
       if (key === 'tvg-id') {
+        feed = label(value).toLowerCase();
         station = label(value.split('@')[0]).toLowerCase();
         // IPTV-org uses ChannelID.country@Feed. Never infer an origin from the CDN.
         var matchCode = /\.([a-z]{2})(?:@[^@]*)?$/i.exec(value);
         if (matchCode) countryCode = matchCode[1].toLowerCase();
       }
     }
-    return { name: name, group: group, countryCode: country || countryCode, station: station };
+    return { name: name, group: group, countryCode: country || countryCode, station: station, feed: feed, checked: checked, headers: headers };
   }
 
   function manifest(text, base) {
@@ -171,7 +174,7 @@
         } else if (OPTIONS.test(line)) unsupported = true;
         continue;
       }
-      stream = unsupported ? null : address(line, base);
+      stream = unsupported || (info && info.headers) ? null : address(line, base);
       if (!stream) skipped++;
       else if (stream.blocked) blocked++;
       else if (seen[stream.src]) skipped++;
@@ -189,6 +192,8 @@
           var code = info.countryCode === 'gb' ? 'uk' : info.countryCode;
           if (code && countryNames[code]) channel.country = countryNames[code];
           if (info.station) channel.station = info.station;
+          if (info.feed) channel.feed = info.feed;
+          if (info.checked) channel.checked = true;
         }
         channels.push(channel);
       }
@@ -197,9 +202,12 @@
       unsupported = false;
     }
     if (info) skipped++;
-    if (!channels.length) throw new Error(blocked ? SECURE : 'No playable channels found. Choose an M3U or M3U8 list with public HTTPS streams and no custom headers.');
+    if (!channels.length) throw new Error(blocked ? SECURE : 'No playable channels found. Choose a text playlist with public HTTPS streams and no custom headers.');
     return { channels: channels, skipped: skipped, blocked: blocked };
   }
 
-  window.AerialList = { parse: parse, decode: decode };
+  function playlistFilename(name) {
+    return typeof name === 'string' && /^[^\/\\\u0000-\u001f\u007f]+\.(?:m3a|m3u8?)$/i.test(name);
+  }
+  window.AerialList = { parse: parse, decode: decode, playlistFilename: playlistFilename };
 })(window);

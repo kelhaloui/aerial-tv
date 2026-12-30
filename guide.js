@@ -84,7 +84,7 @@
     reset();
     sample=!!demo;
     all=channels.map(function(c,n){
-      return {id:c.id,name:c.name,provider:c.provider||'',group:c.group||'Ungrouped',country:c.country||'',src:c.src,type:c.type,number:n+1};
+      return {id:c.id,name:c.name,checked:!!c.checked,provider:c.provider||'',group:c.group||'Ungrouped',country:c.country||'',src:c.src,type:c.type,number:n+1};
     });
     $('mode').textContent=sample?'Playback test':'Live TV';
     $('countLabel').textContent=sample?'Sample video':all.length.toLocaleString()+(all.length===1?' channel':' channels');
@@ -144,7 +144,7 @@
     if(!canGroup)return c.group;
     var categories=c.group.split(';').join(' · ');
     if(/^(undefined|ungrouped)$/i.test(categories))categories='';
-    return [c.country,categories,c.provider].filter(function(s){return !!s;}).join(' · ')||'Other';
+    return [c.country,categories,c.provider,c.checked?'Manifest checked':''].filter(function(s){return !!s;}).join(' · ')||'Other';
   }
   function filter(){
     var needle=query.toLowerCase();

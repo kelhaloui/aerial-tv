@@ -37,7 +37,7 @@
     file.value = '';
     choose.className = 'pick';
     id('fileLabel').textContent = 'Choose a playlist';
-    id('fileInfo').textContent = 'M3U or M3U8 · Up to 10 MiB · HTTPS channels';
+    id('fileInfo').textContent = 'M3A, M3U or M3U8 · Up to 10 MiB · HTTPS channels';
     id('change').hidden = true;
     working(false);
   }
@@ -55,7 +55,7 @@
   function read(selected) {
     if (busy || !selected || id('editor').hidden) return;
     clearFile();
-    if (!/\.m3u8?$/i.test(selected.name)) return message('Choose a file ending in .m3u or .m3u8.', true);
+    if (!w.AerialList.playlistFilename(selected.name)) return message('Choose a file ending in .m3a, .m3u or .m3u8.', true);
     if (!selected.size || selected.size > 10 * 1024 * 1024) {
       return message('Choose a non-empty playlist up to 10 MiB.', true);
     }
