@@ -1,3 +1,12 @@
+# Aerial TV 1.3.0
+
+[Open Aerial TV 1.3.0](https://kelhaloui.github.io/aerial-tv/?v=1.3.0)
+
+- During playback, Green and CH+ move forward, and Red and CH− move back. Previous, Next and Channels stay visible for the TV pointer. On Hisense VIDAA, the arrow pad remains available to move the pointer while watching.
+- Press **0**, then **OK**, to browse six channels at a time over the live picture. Choose with **1–6**, page with **7** or **9**, and close with **0** or **Back**. Typing a channel's guide number still tunes directly.
+- The channel controls follow the active country, search or favourites list. The current stream keeps playing while you browse. You can switch away from a channel while it is buffering or after it fails.
+- Automated tests cover VIDAA colour and channel key codes, held keys, number entry, filtered lists and pointer controls. Live browser playback was checked with the Makkah, Madinah and Bahrain broadcasts.
+
 # Aerial TV 1.2.0
 
 [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/?v=7) · [Arabic-TV.m3a](./playlists/Arabic-TV.m3a)
