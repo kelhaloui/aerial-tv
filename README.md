@@ -1,6 +1,6 @@
 # Aerial TV
 
-[Open Aerial TV](https://kelhaloui.github.io/aerial-tv/) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
+[Open Aerial TV 1.3.1](https://kelhaloui.github.io/aerial-tv/?v=1.3.1) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
 
 ## Changing channels while watching
 

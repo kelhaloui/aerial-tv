@@ -1,3 +1,9 @@
+# Aerial TV 1.3.1
+
+[Open Aerial TV 1.3.1](https://kelhaloui.github.io/aerial-tv/?v=1.3.1)
+
+The TV homepage opens this release with **Yellow** or **3**. The player shows **v1.3.1** on its opening screen. While watching, **Green** changes to the next channel, **Red** goes to the previous one, and **0** opens the channel list over the picture.
+
 # Aerial TV 1.3.0
 
 [Open Aerial TV 1.3.0](https://kelhaloui.github.io/aerial-tv/?v=1.3.0)
