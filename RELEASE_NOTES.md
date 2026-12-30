@@ -1,3 +1,12 @@
+# Aerial TV 1.2.0
+
+[Open Aerial TV](https://kelhaloui.github.io/aerial-tv/?v=7) · [Arabic-TV.m3a](./playlists/Arabic-TV.m3a)
+
+- **More options → Choose a playlist file** accepts M3A, M3U and M3U8 text playlists. GitHub playlist discovery and the optional playlist protection page accept the same extensions.
+- **Red → All Arabic channels** opens the guide directly from the Aerial host. The 30 December 2026 guide includes 359 distinct stream links across 39 countries. Of these, 278 returned readable streaming manifests and appear first. Several links can serve the same station. Availability depends on the broadcaster, location and TV browser.
+- **Extra playlists → Arabic broadcaster websites** lists 654 stations with a website, including Moroccan SNRT live players. Search by channel or country. **Update Arabic listings from the web** adds the current public lists to the guide for this session.
+- The player can retry HLS with the TV’s built-in player if its JavaScript decoder fails. A release check decoded moving pictures from the Makkah, Madinah and Bahrain Qur’an broadcasts.
+
 # Aerial TV v1.1.0
 
 [Open the updated player](https://kelhaloui.github.io/aerial-tv/?v=6) · [Previous release](https://github.com/kelhaloui/aerial-tv/releases/tag/v1.0.0)

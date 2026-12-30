@@ -141,7 +141,7 @@
     }catch(e){failed('fetch');}
   }
   function pickRepoFile(entry){
-    var addr='./playlists/'+encodeURIComponent(entry.name)+'?v='+encodeURIComponent(entry.sha||String(Date.now()));
+    var addr='https://kelhaloui.github.io/aerial-tv/playlists/'+encodeURIComponent(entry.name)+'?v='+encodeURIComponent(entry.sha||String(Date.now()));
     if(!/\.aerial$/i.test(entry.name))return loadLink(new URL(addr,location.href).href,false,true);
     if(!window.AerialLock||!AerialLock.available())return note('This browser cannot unlock encrypted files. Try Enter a link or open the original file directly on the TV.');
     note('Opening encrypted playlist…',true);
@@ -167,16 +167,20 @@
   }
   var countryNames=Object.create(null);
   if(window.AerialDirectory)window.AerialDirectory.countries.forEach(function(pair){countryNames[pair[0]]=pair[1];});
-  function openFeeds(paths,label){
+  function openFeeds(paths,label,seed){
     var batch=++generation,next=0,seen=Object.create(null),items=[],missing=0;
     var known=Object.create(null),arabicOnly=paths[0]==='languages/ara';
+    (seed||[]).forEach(function(c){seen[c.src]=true;items.push(c);});
     if(screen==='iptvHub')lastHub=document.activeElement;
     if(screen==='iptvBrowse')lastChoice=document.activeElement;
     function collect(){
       if(batch!==generation)return;
       if(next===paths.length){
         if(!items.length)return note('No compatible streams could be loaded. Check the connection or select Refresh on Home.');
-        if(paths[0].indexOf('languages/')===0&&paths.length>1)items.sort(function(a,b){return a.name.localeCompare(b.name);});
+        if(arabicOnly&&paths.length>1){
+          items.sort(function(a,b){return Number(!!b.checked)-Number(!!a.checked)||a.name.localeCompare(b.name);});
+          arabicSession=items;
+        }
         play(items,false,paths[0].indexOf('countries/')!==0);
         $('mode').textContent=label+(missing?' · Partial list':'');
         return;
@@ -216,6 +220,7 @@
     var query=$('iptvFilter').value.toLowerCase().trim(),target=$('iptvChoices');
     var table=window.AerialDirectory&&window.AerialDirectory[section],frag=document.createDocumentFragment();
     target.textContent='';lastChoice=null;
+    if(section==='websites')return renderWebsites(query,target);
     if(!table)return note('The IPTV-org directory could not load. Reopen Aerial and try again.');
     table.forEach(function(pair){
       if(pair[1].toLowerCase().indexOf(query)>=0||pair[0]===query)frag.appendChild(directoryButton(pair));
@@ -225,15 +230,57 @@
   }
   function browse(kind,from){
     lastHub=from;section=kind;
+    show($('sitesPrev'),false);show($('sitesNext'),false);
     $('iptvFilter').value='';$('iptvFilter').placeholder='Search '+sectionNames[kind].toLowerCase();
     $('iptvTitle').textContent=sectionNames[kind];
     page('iptvBrowse');
     renderDirectory();
     focus($('iptvChoices').firstChild||$('iptvFilter'));
   }
+  var websites=null, webPage=0, webSize=32;
+  function renderWebsites(query,target){
+    var matches=(websites||[]).filter(function(row){
+      return (row[0]+' '+row[1]+' '+row[3]).toLowerCase().indexOf(query)>=0;
+    });
+    var pages=Math.max(1,Math.ceil(matches.length/webSize));
+    webPage=Math.min(webPage,pages-1);
+    var start=webPage*webSize, fragment=document.createDocumentFragment();
+    matches.slice(start,start+webSize).forEach(function(row){
+      var link=document.createElement('a');
+      link.className='choice';link.href=row[2];link.rel='noreferrer';
+      link.textContent=row[0]+' · '+row[1];fragment.appendChild(link);
+    });
+    target.appendChild(fragment);target.scrollTop=0;
+    show($('sitesPrev'),webPage>0);show($('sitesNext'),webPage+1<pages);
+    $('lettersHint').textContent=matches.length?(start+1)+'–'+Math.min(start+webSize,matches.length)+' of '+matches.length+' · OK opens the broadcaster website':'No broadcasters match your search.';
+  }
+  function turnWebPage(step){
+    webPage=Math.max(0,webPage+step);renderDirectory();focus($('iptvChoices').firstChild||$('iptvFilter'));
+  }
+  $('sitesPrev').onclick=function(){turnWebPage(-1);};
+  $('sitesNext').onclick=function(){turnWebPage(1);};
+  $('broadcasterSites').onclick=function(){
+    lastExtra=this;
+    function display(){
+      webPage=0;section='websites';$('iptvTitle').textContent='Arabic broadcaster websites';
+      $('iptvFilter').value='';$('iptvFilter').placeholder='Channel or country';
+      page('iptvBrowse');renderDirectory();focus($('iptvChoices').firstChild||$('iptvFilter'));
+    }
+    if(websites)return display();
+    fetchPublic('./arabic-broadcasters.json?v=7',1024*1024,function(raw){
+      try{websites=JSON.parse(raw).filter(function(row){return Array.isArray(row)&&typeof row[2]==='string'&&/^https:\/\//i.test(row[2]);});}
+      catch(e){return note('Could not open the broadcaster directory. Try again.');}
+      display();
+    },function(){note('Could not open the broadcaster directory. Try again.');});
+  };
+  function exitBrowse(){
+    if(section==='websites')return page('extras',$('broadcasterSites'));
+    openHub();
+  }
   function jumpLetter(direction){
     var choices=$('iptvChoices'),cur=document.activeElement;
     if(!cur||cur.parentNode!==choices)return false;
+    if(section==='websites'){turnWebPage(direction);return true;}
     var begin=cur.textContent.charAt(0).toUpperCase(),n=cur;
     do{
       n=direction>0?(n.nextSibling||choices.firstChild):(n.previousSibling||choices.lastChild);
@@ -252,15 +299,43 @@
   $('freeTV').onclick=function(){extra('free',this);};
   $('tdtTV').onclick=function(){extra('tdt',this);};
   $('extrasBack').onclick=function(){repoMenu();focus($('openExtras'));};
+  var bundledArabic='./playlists/Arabic-TV.m3a?v=7', arabicSession=null;
+  var arabicPaths=['languages/ara','languages/arb','languages/arz','./arabic-highlights','free','tdt'];
+  function readBundledArabic(done,fail){
+    var url=new URL(bundledArabic,location.href).href;
+    fetchPublic(url,2*1024*1024,function(text){
+      var list;
+      try{
+        if(!/^\s*#EXTM3U\b/.test(text))throw new Error('Invalid guide');
+        list=AerialList.parse(text,url,countryNames).channels.filter(sources.publicChannel);
+        if(!list.length)throw new Error('Empty guide');
+      }catch(e){return fail();}
+      done(list);
+    },fail,7000);
+  }
+  function showArabic(){
+    play(arabicSession,false,true);
+    $('mode').textContent='All Arabic channels';
+  }
   $('iptvArabic').onclick=function(){
-    openFeeds(['languages/ara','languages/arb','languages/arz','./arabic-highlights','free','tdt'],'All Arabic channels');
+    if(arabicSession)return showArabic();
+    note('Opening Arabic channels…',true);
+    readBundledArabic(function(list){arabicSession=list;showArabic();},function(){
+      openFeeds(arabicPaths,'All Arabic channels');
+    });
+  };
+  $('updateArabic').onclick=function(){
+    lastExtra=this;
+    function refresh(seed){openFeeds(arabicPaths,'All Arabic channels',seed);}
+    if(arabicSession)return refresh(arabicSession);
+    readBundledArabic(refresh,function(){refresh([]);});
   };
   $('openIPTV').onclick=function(){lastHub=null;openHub();};
   $('iptvHome').onclick=function(){repoMenu();focus($('openIPTV'));};
-  $('iptvBack').onclick=openHub;
+  $('iptvBack').onclick=exitBrowse;
   $('iptvFilter').oninput=function(){
     if(downloading){generation++;downloading.abort();downloading=null;}
-    note('');renderDirectory();
+    webPage=0;note('');renderDirectory();
   };
   $('iptvCountries').onclick=function(){browse('countries',this);};
   $('iptvLanguages').onclick=function(){browse('languages',this);};
@@ -294,7 +369,7 @@
       if(!Array.isArray(entries))return fallback();
       recentFiles=entries.filter(function(item){
         return item&&item.type==='file'&&typeof item.name==='string'&&
-          /^[^\/\\\u0000-\u001f\u007f]+\.(?:aerial|m3u8?)$/i.test(item.name);
+          (AerialList.playlistFilename(item.name)||/^[^\/\\\u0000-\u001f\u007f]+\.aerial$/i.test(item.name));
       }).map(function(item){return {name:item.name,sha:item.sha};});
       updated=Date.now();
       render(recentFiles,false);
@@ -330,7 +405,7 @@
       if(epoch!==generation)return;
       try{preview(AerialList.parse(AerialList.decode(reader.result)));}catch(e){note(e.message);}
     };
-    reader.readAsArrayBuffer(file);
+    try{reader.readAsArrayBuffer(file);}catch(e){reader.onerror();}
   };
   $('pasteBtn').onclick=function(){page('paste');};
   $('readLines').onclick=function(){try{preview(AerialList.parse($('lines').value));}catch(e){note(e.message);}};
@@ -373,7 +448,7 @@
     if(field&&(k===8||k===37||k===39))return;
     if((k===27||k===8||k===10009||k===461||e.key==='GoBack')&&screen!=='repoLists'){
       e.preventDefault();
-      if(screen==='iptvBrowse')openHub();
+      if(screen==='iptvBrowse')exitBrowse();
       else if(screen==='iptvHub')$('iptvHome').click();
       else if(screen==='extras')$('extrasBack').click();
       else if(screen==='repoUnlock'||screen==='welcome')repoMenu();

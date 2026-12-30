@@ -12,12 +12,12 @@
    <div class="logoBar"><div class="brand"><img src="./mark.svg" alt="">Aerial</div><div id="deviceLabel">TV PLAYER</div></div>
    <div class="slide" id="welcome" hidden>
      <h1 id="headline">More options</h1>
-     <p id="blurb">Open an M3U file or enter a playlist link. Your TV plays HTTPS streams directly.</p>
+     <p id="blurb">Open a playlist file or enter its web address. Your TV plays HTTPS streams directly.</p>
      <div class="stack">
        <button id="resumeList" class="choice" data-icon="play" hidden>Watch channels</button>
        <button id="githubBtn" class="choice" data-icon="group">GitHub playlists</button>
        <button id="enterUrl" class="choice" data-icon="link">Enter a link</button>
-       <button id="choose" class="choice" data-icon="file">Choose M3U or M3U8 file</button>
+       <button id="choose" class="choice" data-icon="file">Choose a playlist file <span class="sourceNote">M3A · M3U · M3U8</span></button>
        <button id="removeList" class="choice small" hidden>Remove saved playlist</button>
      </div>
      <div class="inline"><button id="test" class="minor" data-icon="play">Test playback</button><button id="pasteBtn" class="minor" data-icon="group">Paste M3U text</button></div>
@@ -37,11 +37,13 @@
        <button class="minor" id="moreOptions" data-icon="group">More options</button>
      </div>
      <a class="choice" id="uploadPublic" data-icon="upload" href="https://github.com/kelhaloui/aerial-tv/upload/main/playlists" rel="noopener noreferrer" target="_blank">Upload to GitHub</a>
-     <p class="fine" id="uploadHelp" hidden>You can also upload public M3U or M3U8 files and choose <strong>Refresh</strong> after publishing.</p>
+     <p class="fine" id="uploadHelp" hidden>You can also upload public M3A, M3U or M3U8 files and choose <strong>Refresh</strong> after publishing.</p>
    </div>
    <div class="slide" id="extras" hidden>
      <h1>Extra playlists</h1>
      <p class="fine">Worldwide includes all four lists. Arabic streams also appear in All Arabic channels.</p>
+     <button class="choice" id="broadcasterSites" data-icon="external">Arabic broadcaster websites</button>
+     <button class="choice" id="updateArabic" data-icon="rotate">Update Arabic listings from the web</button>
      <button class="choice" id="extraArabic" data-title="Arabic highlights" data-icon="tv">Arabic highlights <span class="arabicTag" lang="ar" dir="rtl">قنوات عربية</span></button>
      <button class="choice" id="extraScience" data-title="Science &amp; nature" data-icon="tv">Science &amp; nature</button>
      <button class="choice" id="freeTV" data-title="Free-TV" data-icon="group">Free-TV <span class="sourceNote">International</span></button>
@@ -66,6 +68,7 @@
      <div id="iptvChoices" class="stack"></div>
      <div class="inline">
        <button class="minor" id="iptvBack" data-icon="back">Back</button>
+       <button class="minor" id="sitesPrev" hidden>Previous</button><button class="minor" id="sitesNext" hidden>Next</button>
        <p id="lettersHint" class="fine">Use ← → to jump by letter</p>
      </div>
    </div>
@@ -113,7 +116,7 @@
     <button class="minor homeBtn">Back</button>
    </div>
    <div id="feedback" role="status" hidden></div>
-   <input hidden type="file" id="picker" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl">
+   <input hidden type="file" id="picker" accept=".m3a,.m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl">
    <noscript>Enable JavaScript in the TV browser to open Aerial.</noscript>
  </div>
 </div>
@@ -191,8 +194,8 @@
 </div>
 <div id="toast" role="status" hidden></div>
 
-<script src="./common.js"></script><script src="./library.js?v=6"></script>
+<script src="./common.js"></script><script src="./library.js?v=7"></script>
 <script src="./hls.min.js"></script>
-<script src="./mpegts.js"></script><script src="./player.js?v=3"></script>
-<script src="./guide.js?v=6"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./sources.js?v=6"></script><script src="./app.js?v=6"></script>
+<script src="./mpegts.js"></script><script src="./player.js?v=7"></script>
+<script src="./guide.js?v=7"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./sources.js?v=7"></script><script src="./app.js?v=7"></script>
 </body></html>

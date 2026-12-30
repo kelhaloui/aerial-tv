@@ -46,3 +46,40 @@ AerialSources.result(sample,'error');
 AerialSources.result(sample,'playing');
 assert.equal(AerialSources.available(sample),true);
 console.log('Passed catalogue parsing, language, country, safety and expiry checks.');
+
+// A missing home control can stop the whole TV app before the remote is bound.
+const fs=require('node:fs');
+const home=fs.readFileSync('index.html','utf8');
+const ids=new Set([...home.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+for(const entry of ['app.js','guide.js']){
+  const source=fs.readFileSync(entry,'utf8');
+  for(const m of source.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.has(m[1]),entry+' missing #'+m[1]);
+}
+for(const name of ['Arabic.m3a','القنوات.M3A','news.m3u','news.M3U8'])assert.equal(AerialList.playlistFilename(name),true);
+for(const bad of ['video.m3a.exe','../news.m3a','dir/news.m3u8','dir\\news.m3a','list.mp3'])assert.equal(AerialList.playlistFilename(bad),false);
+for(const doc of [home,fs.readFileSync('protect.html','utf8')])assert.match(doc,/accept="[^"]*\.m3a\b/i);
+const entryText='#EXTM3U\r\n#EXTINF:-1,الأولى\r\nhttps://example.org/live.m3u8\r\n';
+for(const encoded of [Buffer.from('\ufeff'+entryText,'utf8'),Buffer.from('\ufeff'+entryText,'utf16le')]){
+  const bytes=encoded.buffer.slice(encoded.byteOffset,encoded.byteOffset+encoded.byteLength);
+  assert.equal(AerialList.parse(AerialList.decode(bytes)).channels[0].name,'الأولى');
+}
+assert.throws(()=>AerialList.parse('ID3\0\0'),/text playlist/);
+const media='#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\nsegment.ts';
+assert.throws(()=>AerialList.parse(media),/one HLS stream/);
+assert.equal(AerialList.parse(media,'https://example.org/stream.m3u8').channels.length,1);
+assert.equal(AerialList.parse('#EXTM3U\n#EXTINF:0,News\nstream.m3u8','https://example.org/dir/news.m3a').channels[0].src,'https://example.org/dir/stream.m3u8');
+assert.throws(()=>AerialList.parse('#EXTM3U\n#EXTINF:-1 http-referrer="https://example.org/",Unavailable\nhttps://example.org/locked.m3u8'),/No playable/);
+const {plainMedia}=require('./build-arabic.cjs');
+assert.equal(plainMedia(media),true);
+assert.equal(plainMedia('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000\nvariant.m3u8'),false);
+assert.equal(plainMedia(media+'\n#EXT-X-KEY:METHOD=SAMPLE-AES'),false);
+const bundled=AerialList.parse(fs.readFileSync('playlists/Arabic-TV.m3a','utf8'),url,countries).channels;
+assert.ok(bundled.length>100);
+assert.equal(new Set(bundled.map(c=>c.src)).size,bundled.length);
+assert.ok(bundled[0].checked);
+assert.ok(bundled.some(c=>c.country==='Morocco'));
+assert.ok(bundled.every((c,i)=>!c.checked||i===0||bundled[i-1].checked));
+const sites=JSON.parse(fs.readFileSync('arabic-broadcasters.json','utf8'));
+assert.ok(sites.some(row=>row[2]==='https://snrtlive.ma/ar/al-aoula'));
+assert.ok(sites.every(row=>new URL(row[2]).protocol==='https:'));
+console.log('Passed TV controls, file types, Arabic text, relative streams, media manifests and bundled directory checks.');
