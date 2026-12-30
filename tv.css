@@ -104,6 +104,36 @@ footer span:not(:last-child){margin-right:1.25vw}
 footer{white-space:nowrap}
 #hud .remoteBar button{font-size:1.52vw;margin-right:.75vw}
 #hudFav.liked{color:#ffda83}
+.watchTools{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;width:100%}
+#hud.compact{background:transparent}
+#hud.compact .secondaryTools{visibility:hidden}
+#channelControls button,#watchList button{min-height:44px;min-width:44px}
+#hud #channelControls button{background:#0d1a27dc;font-weight:650}
+#hud button:focus,#watchList button:focus{outline:3px solid #88efce;outline-offset:2px}
+#hud button:disabled,#watchList button:disabled{cursor:default;opacity:.45}
+.numberKey{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;margin-right:.55em;border:1px solid #90a3b4;border-radius:.3em;font-size:.85em;font-weight:650;color:#fff}
+#watchList{position:absolute;top:5vh;right:4vw;width:43vw;min-width:320px;max-width:92vw;max-height:90vh;overflow-y:auto;padding:1.4em;background:#101d2bf5;border:1px solid #496271;border-radius:1em;box-shadow:0 .6em 2em #0009;color:#f1f5fa;font-size:1.4vw;cursor:default}
+.watchListHeading,.watchListRow,.watchListActions{display:flex;align-items:center}
+.watchListHeading{justify-content:space-between;margin-bottom:.65em}
+.watchListHeading h2{font-size:1.45em}
+#watchListPage,.watchChannelNumber{color:#b5c6d2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.watchListRow{width:100%;margin:.3em 0;padding:.42em .65em;border:1px solid transparent;border-radius:.45em;background:#203043;line-height:1.35;text-align:left}
+.watchListRow[aria-current="true"]{background:#174337;color:#aaefdb}
+.watchListRow:hover,.watchListActions button:hover{background:#314657}
+.watchChannelName{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watchChannelNumber{margin-left:.6em;font-size:.8em}
+.watchListActions{justify-content:space-between;flex-wrap:wrap;margin-top:.65em}
+.watchListActions button{display:inline-flex;align-items:center;padding:.35em .48em;border-radius:.4em}
+@media(max-width:900px){
+ #watchList{font-size:16px}
+ #hud .watchTools .remoteBar button{font-size:15px}
+}
+@media(max-width:600px){
+ .watchTools .remoteBar{margin-bottom:.4em}
+ .hudBar{flex-wrap:wrap}
+ .hudBar .grow{flex:0 0 100%;margin-bottom:.65em}
+ #watchList{padding:1em}
+}
 #searchKeys{margin-top:1vw;justify-content:space-between}
 #channels{height:55.6vh}
 #progress{height:.38vh;border-radius:1vh;background:#27384a;overflow:hidden;margin:.35vh .15vw 0}

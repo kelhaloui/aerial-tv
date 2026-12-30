@@ -2,9 +2,15 @@
 
 [Open Aerial TV](https://kelhaloui.github.io/aerial-tv/) · [Upload public playlists](https://github.com/kelhaloui/aerial-tv/upload/main/playlists)
 
-## Faster navigation
+## Changing channels while watching
 
-Press **Green** to go down eight channels or **Red** to go up eight. Hold **Up** or **Down** to move faster. For a long list, **Right** enters page mode. Use **Up** or **Down** to jump and **OK** to return to normal browsing. **Yellow** toggles a favourite and **Blue** opens search.
+Press **Green** for the next channel or **Red** for the previous one. You stay in full screen and move through the list you opened, including a country, search results or Favourites. The TV's **CH+** and **CH−** buttons do the same if its browser passes them to the app. You can also use the TV pointer on **Previous**, **Next** or **Channels**.
+
+Press **0** to see six channels over the live picture. Press **OK** after **0** to open the list immediately. Choose a row with **1–6**, change pages with **7** or **9**, or dismiss the list with **0** or **Back**. If you already know the channel's guide number, enter it during playback and press **OK**.
+
+## Browsing the guide
+
+In the guide, press **Green** to go down eight channels or **Red** to go up eight. Hold **Up** or **Down** to move faster. For a long list, **Right** enters page mode. Use **Up** or **Down** to jump and **OK** to return to normal browsing. **Yellow** toggles a favourite and **Blue** opens search.
 
 On Home, **Yellow** opens **Extra playlists**. Choose **Free-TV**, **TDTChannels**, [Arabic highlights](./arabic-highlights.m3u) or [Science & nature](./science-nature.m3u). The green **Worldwide channels** shortcut includes all four sources alongside IPTV-org. The red **All Arabic channels** shortcut includes the Arabic streams.
 
@@ -57,3 +63,5 @@ The player uses a compact local index of [IPTV-org station and language metadata
 ## Components
 
 Playback uses hls.js, mpegts.js and [dash.js](https://github.com/Dash-Industry-Forum/dash.js) 5.3.0 (loaded for MPEG-DASH only). Licence notices for these libraries, es6-promise and events are included alongside the player.
+
+To test the remote controls on a development machine, run `npm ci --prefix tests` and then `npm test --prefix tests`.

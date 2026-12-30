@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091720">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self' https: blob:; media-src 'self' https: blob:; img-src 'self' data:; worker-src 'self' blob:; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>Aerial TV</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css">
-<link rel="stylesheet" href="./tv.css?v=5"><link rel="stylesheet" href="./library.css?v=6">
+<link rel="stylesheet" href="./tv.css?v=1.3.0"><link rel="stylesheet" href="./library.css?v=6">
 </head><body>
 <div id="home">
  <div class="shell">
@@ -141,24 +141,39 @@
       <div class="pager" id="channelPager"><button id="prev" aria-label="Previous page">↑ 8</button><span id="counter"></span><button id="next" aria-label="Next page">↓ 8</button><button id="fastPage" hidden>→ Page mode</button></div>
     </section>
     <section id="detail">
-      <div id="screen">
+      <div id="screen" tabindex="-1">
         <video id="video" playsinline webkit-playsinline preload="none"></video>
         <div id="poster"><span data-icon="play"></span></div>
         <div id="message" role="status" hidden></div>
         <div id="hud" hidden>
-          <div class="remoteBar">
-            <button id="leave" class="keyRed">Channels</button>
-            <button id="hudSaved" class="keyGreen">Favourites</button>
-            <button id="hudFav" class="keyYellow">Favourite</button>
-            <button id="hudSearch" class="keyBlue">Search</button>
+          <div class="watchTools">
+            <div class="remoteBar" id="channelControls" role="group" aria-label="Change channel">
+              <button id="hudPrevious" class="keyRed" aria-label="Previous channel" title="Red or CH−">Previous</button>
+              <button id="hudNext" class="keyGreen" aria-label="Next channel" title="Green or CH+">Next</button>
+              <button id="hudChannels" aria-haspopup="dialog" aria-controls="watchList" aria-expanded="false"><b class="numberKey">0</b>Channels</button>
+            </div>
+            <div class="remoteBar secondaryTools">
+              <button id="hudFav" class="keyYellow">Favourite</button>
+              <button id="hudSearch" class="keyBlue">Search</button>
+            </div>
           </div>
-          <div class="hudBar">
-            <div class="grow"><div id="hudGroup"></div><div id="hudName"></div></div>
-
+          <div class="hudBar secondaryTools">
+            <div class="grow"><div id="hudGroup"></div><div id="hudName" aria-live="polite" aria-atomic="true"></div></div>
+            <button id="leave">Guide</button>
+            <button id="hudSaved">Favourites</button>
             <button id="hudSound" aria-label="Mute or unmute"></button>
             <button id="hudPlay" aria-label="Play or pause"></button>
           </div>
         </div>
+        <section id="watchList" role="dialog" aria-modal="true" aria-labelledby="watchListTitle" hidden>
+          <div class="watchListHeading"><h2 id="watchListTitle">Channels</h2><span id="watchListPage"></span></div>
+          <div id="watchListRows"></div>
+          <div class="watchListActions">
+            <button id="watchListPrev"><b class="numberKey">7</b>Previous page</button>
+            <button id="watchListNext"><b class="numberKey">9</b>Next page</button>
+            <button id="watchListClose"><b class="numberKey">0</b>Close</button>
+          </div>
+        </section>
       </div>
       <div class="meta">
         <div id="category"></div><h1 id="name"></h1><p id="explain"></p>
@@ -197,5 +212,5 @@
 <script src="./common.js"></script><script src="./library.js?v=7"></script>
 <script src="./hls.min.js"></script>
 <script src="./mpegts.js"></script><script src="./player.js?v=7"></script>
-<script src="./guide.js?v=7"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./sources.js?v=7"></script><script src="./app.js?v=7"></script>
+<script src="./guide.js?v=1.3.0"></script><script src="./lock.js"></script><script src="./iptv.js"></script><script src="./sources.js?v=7"></script><script src="./app.js?v=7"></script>
 </body></html>
